@@ -1,0 +1,30 @@
+{
+  "word": "CURFEW",
+  "pronunciation": "/ˈkɜːr.fjuː/",
+  "partOfSpeech": "noun",
+  "definition": "a rule requiring people to be indoors by a set hour",
+  "hook": "A curfew was never about people. It was an order given to a fire.",
+  "modernAnchor": "Empty streets after dark. A teenager checking the time and running for the door. We call it a curfew.",
+  "origin": {
+    "language": "French",
+    "era": "medieval France and England",
+    "originalWord": "couvre-feu",
+    "originalMeaning": "cover the fire"
+  },
+  "journey": [
+    "Medieval towns were built of timber and thatch, and every home had an open hearth. One stray spark could burn a whole street.",
+    "So each evening a bell rang out. In Old French the signal was cuevrefeu, cover the fire. In modern French it is couvre-feu.",
+    "At the sound, every household had to smother its hearth with ash or a metal lid and leave it dark until morning.",
+    "The Normans brought the bell and the word to England. The fire rule faded, but the evening bell kept its name, and so did the hour."
+  ],
+  "payoff": {
+    "setupWord": "CURFEW",
+    "connector": "is, literally,",
+    "revelation": "COVER THE FIRE"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "SOFA"
+  },
+  "musicVariant": "dark"
+}

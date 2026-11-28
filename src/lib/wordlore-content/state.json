@@ -1,5 +1,5 @@
 {
-  "currentWeek": "2026-11-23",
+  "currentWeek": "2026-11-30",
   "weeks": {
     "2026-05-18": {
       "status": "ready",
@@ -378,6 +378,29 @@
         "influenza": 8059,
         "tycoon": 8757,
         "tulip": 8441
+      }
+    },
+    "2026-11-30": {
+      "status": "ready",
+      "words": [
+        "husband",
+        "dismal",
+        "curfew",
+        "sofa"
+      ],
+      "renders": {
+        "husband": "done",
+        "dismal": "done",
+        "curfew": "done",
+        "sofa": "done"
+      },
+      "publishes": {},
+      "renderDate": "2026-11-28",
+      "covers": {
+        "husband": 6537,
+        "dismal": 6890,
+        "curfew": 7596,
+        "sofa": 8000
       }
     }
   }

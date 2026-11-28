@@ -1,12 +1,6 @@
 {
   "available": [
     {
-      "word": "DISMAL",
-      "tier": 4,
-      "language": "Latin",
-      "payoff": "Latin \"dies mali,\" literally bad days, from a medieval unlucky calendar"
-    },
-    {
       "word": "DELIRIUM",
       "tier": 4,
       "language": "Latin",
@@ -41,24 +35,6 @@
       "tier": 1,
       "language": "Sanskrit",
       "payoff": "Sanskrit \"jangala,\" dry barren wasteland, the opposite of what the word now paints"
-    },
-    {
-      "word": "HUSBAND",
-      "tier": 1,
-      "language": "Norse",
-      "payoff": "Old Norse \"husbondi,\" the householder, the man bound to a house"
-    },
-    {
-      "word": "CURFEW",
-      "tier": 2,
-      "language": "French",
-      "payoff": "French \"couvre-feu,\" cover the fire, the bell that ordered hearths put out"
-    },
-    {
-      "word": "SOFA",
-      "tier": 3,
-      "language": "Arabic",
-      "payoff": "Arabic \"suffah,\" a raised stone bench along a wall, reaching English via Turkish"
     },
     {
       "word": "ALLIGATOR",
@@ -452,6 +428,26 @@
       "word": "TULIP",
       "week": "2026-11-23",
       "drafted": "2026-11-21"
+    },
+    {
+      "word": "HUSBAND",
+      "week": "2026-11-30",
+      "drafted": "2026-11-28"
+    },
+    {
+      "word": "DISMAL",
+      "week": "2026-11-30",
+      "drafted": "2026-11-28"
+    },
+    {
+      "word": "CURFEW",
+      "week": "2026-11-30",
+      "drafted": "2026-11-28"
+    },
+    {
+      "word": "SOFA",
+      "week": "2026-11-30",
+      "drafted": "2026-11-28"
     }
   ]
 }

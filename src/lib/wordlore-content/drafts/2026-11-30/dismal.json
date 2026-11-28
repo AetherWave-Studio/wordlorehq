@@ -1,0 +1,30 @@
+{
+  "word": "DISMAL",
+  "pronunciation": "/ˈdɪz.məl/",
+  "partOfSpeech": "adjective",
+  "definition": "causing gloom or depression; dreary and bleak",
+  "hook": "Dismal was not a mood. It was a date on the calendar.",
+  "modernAnchor": "Gray rain on a window. A forecast with no end in sight. A report card nobody wants to sign. We call it dismal.",
+  "origin": {
+    "language": "Latin",
+    "era": "medieval Europe",
+    "originalWord": "dies mali",
+    "originalMeaning": "evil days"
+  },
+  "journey": [
+    "Medieval calendars marked two days in every month as cursed. In Latin they were the dies mali, the evil days.",
+    "There were twenty four of them a year. On those days you did not travel, marry, start a venture, or let a doctor bleed you.",
+    "In the French of medieval England, dies mali became dis mal. People spoke of the dismal as a thing to be feared.",
+    "Then the meaning was forgotten. People began to say dismal days, and the name of a cursed date became a word for gloom."
+  ],
+  "payoff": {
+    "setupWord": "DISMAL",
+    "connector": "is, literally,",
+    "revelation": "EVIL DAYS"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "CURFEW"
+  },
+  "musicVariant": "dark"
+}

@@ -1,0 +1,30 @@
+{
+  "word": "SOFA",
+  "pronunciation": "/ˈsoʊ.fə/",
+  "partOfSpeech": "noun",
+  "definition": "a long upholstered seat with a back and arms, for two or more people",
+  "hook": "The softest seat in your home is named after a bench made of stone.",
+  "modernAnchor": "Deep cushions, a blanket, the place you fall asleep in front of a screen. We call it a sofa.",
+  "origin": {
+    "language": "Arabic",
+    "era": "the medieval Arab world",
+    "originalWord": "suffah",
+    "originalMeaning": "a raised bench"
+  },
+  "journey": [
+    "Arabic suffah was a bench or ledge of stone or wood, built along the wall of a house or a mosque.",
+    "The Ottoman Turks borrowed the word as sofa. In their homes it meant a raised part of the floor, spread with carpets and cushions.",
+    "English travelers in the 1620s described the sofa as that platform, the place where an honored guest was seated.",
+    "A century later Europe built its own version, a long padded seat. The stone was gone, and only the comfort was left."
+  ],
+  "payoff": {
+    "setupWord": "SOFA",
+    "connector": "is, literally,",
+    "revelation": "A RAISED BENCH"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "HUSBAND"
+  },
+  "musicVariant": "warm"
+}

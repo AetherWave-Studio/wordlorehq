@@ -1,0 +1,30 @@
+{
+  "word": "HUSBAND",
+  "pronunciation": "/ˈhʌz.bənd/",
+  "partOfSpeech": "noun",
+  "definition": "a married man, considered in relation to his spouse",
+  "hook": "A husband did not need a wife. He needed a house.",
+  "modernAnchor": "A ring on a finger, a name on a form, a man standing at an altar. We call him a husband.",
+  "origin": {
+    "language": "Old Norse",
+    "era": "Viking Age Scandinavia",
+    "originalWord": "husbondi",
+    "originalMeaning": "householder"
+  },
+  "journey": [
+    "Old Norse hus was a house, and a bondi was a man who lived on his own land. Together they made husbondi, the householder.",
+    "Norse settlers carried the word into England. A husband was simply the master of a house, whether he was married or not.",
+    "Running a house meant running its fields and animals. That is why careful farming is still called husbandry.",
+    "Most householders had wives, so the word slid from the house to the marriage. By about 1300 a husband was a married man."
+  ],
+  "payoff": {
+    "setupWord": "HUSBAND",
+    "connector": "is, literally,",
+    "revelation": "THE HOUSEHOLDER"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "DISMAL"
+  },
+  "musicVariant": "warm"
+}
