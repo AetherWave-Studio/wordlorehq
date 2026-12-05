@@ -1,0 +1,30 @@
+{
+  "word": "DELIRIUM",
+  "pronunciation": "/dɪˈlɪr.i.əm/",
+  "partOfSpeech": "noun",
+  "definition": "a state of severe confusion, often with restlessness and hallucinations",
+  "hook": "To a Roman, madness looked like a plow wandering across a field.",
+  "modernAnchor": "A high fever, a racing mind, words that make no sense. Doctors call it delirium.",
+  "origin": {
+    "language": "Latin",
+    "era": "ancient Rome",
+    "originalWord": "delirare",
+    "originalMeaning": "to go out of the furrow"
+  },
+  "journey": [
+    "A Roman farmer walked behind his oxen, cutting a field into straight lines. The ridge of earth between two furrows was the lira.",
+    "A plowman whose blade swerved off that line was said to delirare. De lira, out of the furrow.",
+    "Romans turned the farm word on people. A mind that could not keep its line was delirus, wandering, raving.",
+    "In the first century the medical writer Celsus used delirium for the confusion of fever. Doctors have kept his word for two thousand years."
+  ],
+  "payoff": {
+    "setupWord": "DELIRIUM",
+    "connector": "is, literally,",
+    "revelation": "OUT OF THE FURROW"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "IDIOT"
+  },
+  "musicVariant": "dark"
+}

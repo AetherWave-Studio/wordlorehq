@@ -254,3 +254,28 @@ _Note for whoever refills next: count is the stated rule, spread is the binding
 one, and a pool can pass the count check while being able to make no week at
 all. Check that the pool still holds four distinct families and one unused
 Tier 1 after you are done, not just twelve entries._
+
+## Refill batch (added 2026-12-05, pool at 7 and half Latin)
+
+`available` held 7 entries, below the step-2 threshold of 8: four Latin, one
+French, one Greek, one Sanskrit, one Spanish. It could still make one legal
+week, but not two. Added nine words for spread first, as the note above asks -
+eight families that were not in the pool, five of them Tier 1:
+
+| Word | Tier | Language | Payoff |
+|---|---|---|---|
+| **EAVESDROP** | 1 | Old English | *yfesdrype*, the strip of ground where rain drips off the eaves, where a listener stood against the wall |
+| **ORANGUTAN** | 1 | Malay | *orang hutan*, person of the forest |
+| **COCONUT** | 1 | Portuguese | *coco*, a grinning face or bogeyman, for the three holes in the shell |
+| **THUG** | 1 | Hindi | *thag*, a swindler, the name of the gangs who befriended and robbed travelers |
+| **SCHOOL** | 1 | Greek | *skhole*, leisure, the free time a person could spend on learning |
+| **KARAOKE** | 2 | Japanese | *kara oke*, empty orchestra. The second half is a clipping of the English word orchestra |
+| **WHISKEY** | 2 | Irish | *uisce beatha*, water of life, itself a translation of Latin *aqua vitae* |
+| **PARADISE** | 2 | Persian | Old Iranian *pairidaeza*, a walled enclosure, a royal park behind a wall |
+| **YACHT** | 2 | Dutch | *jacht*, hunt, short for the fast ships built to chase pirates |
+
+IDIOT, ALLIGATOR, DENIM and DELIRIUM were taken into week 2026-12-07 the same
+day, spending two of the Latin-family backlog. That leaves `available` at 12
+entries across 11 families with 6 Tier 1 words, which is three clean weeks.
+Every payoff above is a standard dictionary etymology, but the drafting run
+should still check its own source before writing the episode.

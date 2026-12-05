@@ -1,0 +1,30 @@
+{
+  "word": "DENIM",
+  "pronunciation": "/ˈden.ɪm/",
+  "partOfSpeech": "noun",
+  "definition": "a sturdy cotton twill fabric, usually blue, used for jeans and work clothes",
+  "hook": "The most American fabric in the world has a French address sewn into its name.",
+  "modernAnchor": "Blue jeans, a faded jacket, the knees worn pale. We call that cloth denim.",
+  "origin": {
+    "language": "French",
+    "era": "the 1600s, southern France",
+    "originalWord": "serge de Nimes",
+    "originalMeaning": "serge from Nimes"
+  },
+  "journey": [
+    "Nimes is a city in the south of France. For centuries its weavers were known for a tough twill cloth.",
+    "Merchants sold it by its home town. Serge de Nimes, the serge from Nimes. English traders were writing the name down by the 1690s.",
+    "English tongues dropped the serge and ran the rest together. De Nimes became denim, and the city was forgotten.",
+    "In 1873 Levi Strauss and Jacob Davis riveted it into work pants for miners. A French place name became the American uniform."
+  ],
+  "payoff": {
+    "setupWord": "DENIM",
+    "connector": "is, literally,",
+    "revelation": "FROM NIMES"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "DELIRIUM"
+  },
+  "musicVariant": "warm"
+}

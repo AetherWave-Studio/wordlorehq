@@ -1,0 +1,30 @@
+{
+  "word": "IDIOT",
+  "pronunciation": "/ˈɪd.i.ət/",
+  "partOfSpeech": "noun",
+  "definition": "a person who behaves in a very stupid or foolish way",
+  "hook": "In ancient Athens, an idiot was not stupid. He just stayed out of politics.",
+  "modernAnchor": "Someone cuts you off in traffic. Someone replies all to the whole company. We call them an idiot.",
+  "origin": {
+    "language": "Greek",
+    "era": "classical Athens",
+    "originalWord": "idiotes",
+    "originalMeaning": "a private citizen"
+  },
+  "journey": [
+    "Greek idios meant one's own. An idiotes was a private person, a citizen who held no public office.",
+    "In Athens, public life was the measure of a man. The private citizen was the layman, the one with no special skill.",
+    "Rome borrowed the word as idiota, an ordinary, uneducated person. From there it passed through French into English around 1300.",
+    "Layman became unlearned, and unlearned became foolish. The citizen who minded his own business ended up as the insult."
+  ],
+  "payoff": {
+    "setupWord": "IDIOT",
+    "connector": "is, literally,",
+    "revelation": "A PRIVATE CITIZEN"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "ALLIGATOR"
+  },
+  "musicVariant": "dark"
+}

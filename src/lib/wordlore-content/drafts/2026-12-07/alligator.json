@@ -1,0 +1,30 @@
+{
+  "word": "ALLIGATOR",
+  "pronunciation": "/ˈæl.ɪ.ɡeɪ.tər/",
+  "partOfSpeech": "noun",
+  "definition": "a large reptile with a broad snout, native to the Americas and China",
+  "hook": "Alligator is not really a name. It is two Spanish words that English heard as one.",
+  "modernAnchor": "Armored skin, a broad snout, two eyes just above the swamp water. We call it an alligator.",
+  "origin": {
+    "language": "Spanish",
+    "era": "the 1500s, Spanish Florida",
+    "originalWord": "el lagarto",
+    "originalMeaning": "the lizard"
+  },
+  "journey": [
+    "Spanish explorers in the swamps of Florida met a reptile they had no word for. So they used the one they had.",
+    "They called it el lagarto, the lizard. Lagarto came down from Latin lacertus, the same root that gave English the word lizard.",
+    "English sailors heard the phrase as a single word. They wrote it as lagarto, then aligarto, with the Spanish article stuck on the front.",
+    "By the time of Shakespeare it had an English sounding ending. The word the still hides in the first two letters."
+  ],
+  "payoff": {
+    "setupWord": "ALLIGATOR",
+    "connector": "is, literally,",
+    "revelation": "THE LIZARD"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "DENIM"
+  },
+  "musicVariant": "light"
+}
