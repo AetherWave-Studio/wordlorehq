@@ -1,5 +1,5 @@
 {
-  "currentWeek": "2026-12-07",
+  "currentWeek": "2026-12-14",
   "weeks": {
     "2026-05-18": {
       "status": "ready",
@@ -424,6 +424,29 @@
         "alligator": 9096,
         "denim": 8904,
         "delirium": 8140
+      }
+    },
+    "2026-12-14": {
+      "status": "ready",
+      "words": [
+        "eavesdrop",
+        "orangutan",
+        "pencil",
+        "whiskey"
+      ],
+      "renders": {
+        "eavesdrop": "done",
+        "orangutan": "done",
+        "pencil": "done",
+        "whiskey": "done"
+      },
+      "publishes": {},
+      "renderDate": "2026-12-12",
+      "covers": {
+        "eavesdrop": 8757,
+        "orangutan": 9103,
+        "pencil": 8471,
+        "whiskey": 8669
       }
     }
   }

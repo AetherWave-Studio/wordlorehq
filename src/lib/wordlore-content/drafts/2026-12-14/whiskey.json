@@ -1,0 +1,30 @@
+{
+  "word": "WHISKEY",
+  "pronunciation": "/ˈwɪs.ki/",
+  "partOfSpeech": "noun",
+  "definition": "a strong alcoholic drink distilled from fermented grain and aged in wooden casks",
+  "hook": "The strongest drink on the shelf is named after the weakest one. Water.",
+  "modernAnchor": "Amber in a heavy glass. One slow sip that burns all the way down. We call it whiskey.",
+  "origin": {
+    "language": "Irish",
+    "era": "medieval Ireland",
+    "originalWord": "uisce beatha",
+    "originalMeaning": "water of life"
+  },
+  "journey": [
+    "Medieval alchemists thought distilled spirit could preserve the body. They named it aqua vitae, the water of life.",
+    "Irish monks translated the name word for word. Uisce beatha.",
+    "English soldiers could not pronounce it. In the 1500s they wrote usquebaugh.",
+    "Then they clipped it to usky, and by 1715 to whisky. The life fell away. Only the Irish word for water was left."
+  ],
+  "payoff": {
+    "setupWord": "WHISKEY",
+    "connector": "is, literally,",
+    "revelation": "WATER OF LIFE"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "EAVESDROP"
+  },
+  "musicVariant": "dark"
+}

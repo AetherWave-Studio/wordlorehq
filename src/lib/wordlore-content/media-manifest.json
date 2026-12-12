@@ -1,7 +1,7 @@
 {
   "_comment": "Episodes held by this channel's media host. Written by scripts/sync-media.mjs; read by reconcileRenders as evidence that a remotely hosted episode exists. Do not hand-edit - regenerate it.",
   "baseUrl": "https://media.aetherwavestudio.com/channels/wordlore/episodes",
-  "updated": "2026-12-05",
+  "updated": "2026-12-12",
   "files": [
     "admiral-2026-10-27.jpg",
     "admiral-2026-10-27.mp4",
@@ -48,6 +48,8 @@
     "disaster-2026-05-21.mp4",
     "dismal-2026-11-28.jpg",
     "dismal-2026-11-28.mp4",
+    "eavesdrop-2026-12-12.jpg",
+    "eavesdrop-2026-12-12.mp4",
     "electric-2026-10-17.jpg",
     "electric-2026-10-17.mp4",
     "goodbye-2026-05-21.mp4",
@@ -94,6 +96,8 @@
     "nice-2026-10-27.mp4",
     "nightmare-2026-05-21.mp4",
     "nostalgia-2026-09-07.mp4",
+    "orangutan-2026-12-12.jpg",
+    "orangutan-2026-12-12.mp4",
     "orchid-2026-10-10.jpg",
     "orchid-2026-10-10.mp4",
     "ordeal-2026-08-13.mp4",
@@ -102,6 +106,8 @@
     "panic-2026-05-23.mp4",
     "pants-2026-09-12.jpg",
     "pants-2026-09-12.mp4",
+    "pencil-2026-12-12.jpg",
+    "pencil-2026-12-12.mp4",
     "quarantine-2026-06-05.mp4",
     "robot-2026-05-21.mp4",
     "salary-2026-05-23.mp4",
@@ -143,6 +149,8 @@
     "villain-2026-09-07.mp4",
     "volcano-2026-09-07.mp4",
     "weird-2026-06-05.mp4",
+    "whiskey-2026-12-12.jpg",
+    "whiskey-2026-12-12.mp4",
     "window-2026-09-12.jpg",
     "window-2026-09-12.mp4"
   ]

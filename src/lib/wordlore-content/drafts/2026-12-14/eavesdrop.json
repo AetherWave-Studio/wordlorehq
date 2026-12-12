@@ -1,0 +1,30 @@
+{
+  "word": "EAVESDROP",
+  "pronunciation": "/ˈiːvz.drɒp/",
+  "partOfSpeech": "verb",
+  "definition": "to secretly listen to a conversation you are not part of",
+  "hook": "Eavesdropping began as a place you could stand. Right under the edge of the roof.",
+  "modernAnchor": "A hushed argument at the next table. A phone call through a thin wall. We lean in and eavesdrop.",
+  "origin": {
+    "language": "Old English",
+    "era": "Anglo-Saxon England, the 800s",
+    "originalWord": "yfesdrype",
+    "originalMeaning": "the ground where rain drips off the eaves"
+  },
+  "journey": [
+    "The eaves are the edge of a roof. Old English called the ground beneath them the yfesdrype, the eaves drip.",
+    "A charter of 868 already names it. That strip marked where your land ended.",
+    "It was also the best place to hear through a wall. By the 1400s, courts were fining eavesdroppers who stood there to listen.",
+    "Around 1600 the verb broke free. No roof, no rain. Only a secret."
+  ],
+  "payoff": {
+    "setupWord": "EAVESDROP",
+    "connector": "is, literally,",
+    "revelation": "THE DRIP FROM THE ROOF"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "ORANGUTAN"
+  },
+  "musicVariant": "dark"
+}

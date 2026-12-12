@@ -1,0 +1,30 @@
+{
+  "word": "PENCIL",
+  "pronunciation": "/ˈpen.səl/",
+  "partOfSpeech": "noun",
+  "definition": "a thin stick of graphite in a wooden case, used for writing and drawing",
+  "hook": "For most of its history, a pencil held no lead at all. It was made of hair.",
+  "modernAnchor": "A yellow stick, a pink eraser, a sharpened point behind someone's ear. We call it a pencil.",
+  "origin": {
+    "language": "Latin",
+    "era": "ancient Rome",
+    "originalWord": "penicillus",
+    "originalMeaning": "little tail"
+  },
+  "journey": [
+    "Roman painters used a fine brush of animal hair. They called it a penicillus, a little tail.",
+    "Old French wore it down to pincel. In English, for two hundred years, a pencil was an artist's brush.",
+    "In the 1560s, pure graphite was found in northern England. Sticks of it drew fine dark lines.",
+    "The new tool took the old brush's name. The same little tail gave us penicillin, a mold shaped like a brush."
+  ],
+  "payoff": {
+    "setupWord": "PENCIL",
+    "connector": "is, literally,",
+    "revelation": "A LITTLE TAIL"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "WHISKEY"
+  },
+  "musicVariant": "warm"
+}

@@ -7,28 +7,10 @@
       "payoff": "Latin \"amator\" via French, lover, one who does it for love not money"
     },
     {
-      "word": "PENCIL",
-      "tier": 4,
-      "language": "Latin",
-      "payoff": "Latin \"penicillus,\" little tail - a fine brush"
-    },
-    {
       "word": "JUNGLE",
       "tier": 1,
       "language": "Sanskrit",
       "payoff": "Sanskrit \"jangala,\" dry barren wasteland, the opposite of what the word now paints"
-    },
-    {
-      "word": "EAVESDROP",
-      "tier": 1,
-      "language": "Old English",
-      "payoff": "Old English \"yfesdrype,\" the strip of ground where rain drips off the eaves - where a listener stood against the wall"
-    },
-    {
-      "word": "ORANGUTAN",
-      "tier": 1,
-      "language": "Malay",
-      "payoff": "Malay \"orang hutan,\" person of the forest"
     },
     {
       "word": "COCONUT",
@@ -53,12 +35,6 @@
       "tier": 2,
       "language": "Japanese",
       "payoff": "Japanese \"kara oke,\" empty orchestra"
-    },
-    {
-      "word": "WHISKEY",
-      "tier": 2,
-      "language": "Irish",
-      "payoff": "Irish \"uisce beatha,\" water of life"
     },
     {
       "word": "PARADISE",
@@ -498,6 +474,26 @@
       "word": "DELIRIUM",
       "week": "2026-12-07",
       "drafted": "2026-12-05"
+    },
+    {
+      "word": "EAVESDROP",
+      "week": "2026-12-14",
+      "drafted": "2026-12-12"
+    },
+    {
+      "word": "ORANGUTAN",
+      "week": "2026-12-14",
+      "drafted": "2026-12-12"
+    },
+    {
+      "word": "PENCIL",
+      "week": "2026-12-14",
+      "drafted": "2026-12-12"
+    },
+    {
+      "word": "WHISKEY",
+      "week": "2026-12-14",
+      "drafted": "2026-12-12"
     }
   ]
 }

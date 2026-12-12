@@ -1,0 +1,30 @@
+{
+  "word": "ORANGUTAN",
+  "pronunciation": "/ɔːˈræŋ.ə.tæn/",
+  "partOfSpeech": "noun",
+  "definition": "a large ape with long arms and reddish hair, native to Borneo and Sumatra",
+  "hook": "The name of this ape is not an animal name at all. It is a word for a human being.",
+  "modernAnchor": "Red hair, long arms, a slow thoughtful stare through the zoo glass. We call it an orangutan.",
+  "origin": {
+    "language": "Malay",
+    "era": "the Malay Archipelago, recorded in 1631",
+    "originalWord": "orang hutan",
+    "originalMeaning": "person of the forest"
+  },
+  "journey": [
+    "In Malay, orang means person and hutan means forest. An orang hutan is a person of the forest.",
+    "In 1631 a Dutch physician in Java, Jacobus Bontius, attached the name to a great red ape.",
+    "He recorded a local story too. The apes could talk, but kept silent so no one would put them to work.",
+    "English had the word by the 1690s. Science later agreed. They are our close relatives."
+  ],
+  "payoff": {
+    "setupWord": "ORANGUTAN",
+    "connector": "is, literally,",
+    "revelation": "PERSON OF THE FOREST"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "PENCIL"
+  },
+  "musicVariant": "warm"
+}
