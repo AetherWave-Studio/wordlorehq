@@ -1,5 +1,5 @@
 {
-  "currentWeek": "2026-12-14",
+  "currentWeek": "2026-12-21",
   "weeks": {
     "2026-05-18": {
       "status": "ready",
@@ -447,6 +447,29 @@
         "orangutan": 9103,
         "pencil": 8471,
         "whiskey": 8669
+      }
+    },
+    "2026-12-21": {
+      "status": "ready",
+      "words": [
+        "jungle",
+        "school",
+        "karaoke",
+        "yacht"
+      ],
+      "renders": {
+        "jungle": "done",
+        "school": "done",
+        "karaoke": "done",
+        "yacht": "done"
+      },
+      "publishes": {},
+      "renderDate": "2026-12-19",
+      "covers": {
+        "jungle": 7890,
+        "school": 8434,
+        "karaoke": 9485,
+        "yacht": 8118
       }
     }
   }

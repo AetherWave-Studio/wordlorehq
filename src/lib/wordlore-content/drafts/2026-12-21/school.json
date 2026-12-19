@@ -1,0 +1,30 @@
+{
+  "word": "SCHOOL",
+  "pronunciation": "/skuːl/",
+  "partOfSpeech": "noun",
+  "definition": "a place where children go to be taught",
+  "hook": "School is named after the one thing every student wishes they had more of. Free time.",
+  "modernAnchor": "A bell, a desk, a test on Friday. Nobody would mistake it for time off. We call it school.",
+  "origin": {
+    "language": "Greek",
+    "era": "ancient Greece",
+    "originalWord": "skhole",
+    "originalMeaning": "leisure, free time"
+  },
+  "journey": [
+    "In ancient Greece, skhole meant leisure. The hours left over when the work was done.",
+    "Free Greeks thought the best use of spare time was talk. Argument, philosophy, ideas.",
+    "So skhole came to mean the discussion itself, and then the place where it happened.",
+    "Rome borrowed it as schola. Old English took it as scol. The leisure fell away, and the lessons stayed."
+  ],
+  "payoff": {
+    "setupWord": "SCHOOL",
+    "connector": "is, literally,",
+    "revelation": "FREE TIME"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "KARAOKE"
+  },
+  "musicVariant": "warm"
+}

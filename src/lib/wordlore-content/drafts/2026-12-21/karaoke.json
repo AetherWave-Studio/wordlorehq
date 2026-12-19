@@ -1,0 +1,30 @@
+{
+  "word": "KARAOKE",
+  "pronunciation": "/ˌkær.iˈəʊ.ki/",
+  "partOfSpeech": "noun",
+  "definition": "entertainment in which people sing popular songs over recorded backing music",
+  "hook": "Karaoke is not named for the singer. It is named for the band that never showed up.",
+  "modernAnchor": "A sticky microphone, lyrics on a screen, a friend murdering a power ballad. We call it karaoke.",
+  "origin": {
+    "language": "Japanese",
+    "era": "Japan, the 1970s",
+    "originalWord": "kara oke",
+    "originalMeaning": "empty orchestra"
+  },
+  "journey": [
+    "In Japanese, kara means empty. It is the same kara as in karate, the empty hand.",
+    "Oke is a clipping of okesutora, the Japanese borrowing of the English word orchestra.",
+    "Studio musicians used the term for a backing track recorded with no vocalist. An empty orchestra.",
+    "In the early 1970s, bars in Kobe put those tracks in coin machines. By 1979 the word had reached English, carrying half of an English word back home."
+  ],
+  "payoff": {
+    "setupWord": "KARAOKE",
+    "connector": "is, literally,",
+    "revelation": "EMPTY ORCHESTRA"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "YACHT"
+  },
+  "musicVariant": "warm"
+}

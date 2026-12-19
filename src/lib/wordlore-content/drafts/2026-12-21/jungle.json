@@ -1,0 +1,30 @@
+{
+  "word": "JUNGLE",
+  "pronunciation": "/ˈdʒʌŋ.ɡəl/",
+  "partOfSpeech": "noun",
+  "definition": "a dense tropical forest, thick with tangled plants and trees",
+  "hook": "The word jungle first described a place with almost no trees at all.",
+  "modernAnchor": "Vines, heat, a wall of green too thick to walk through. We call it a jungle.",
+  "origin": {
+    "language": "Sanskrit",
+    "era": "ancient India",
+    "originalWord": "jangala",
+    "originalMeaning": "dry, barren ground"
+  },
+  "journey": [
+    "In Sanskrit, jangala meant arid land. Dry, open, thinly grown, with hardly a tree in sight.",
+    "Hindi kept it as jangal, and the meaning widened to any ground left wild and unfarmed.",
+    "British officials in India picked it up in the 1770s. To them it meant land overgrown with brush.",
+    "From brush it grew to tangled forest. A word for dry open country became the wettest, thickest place on earth."
+  ],
+  "payoff": {
+    "setupWord": "JUNGLE",
+    "connector": "is, literally,",
+    "revelation": "A DRY WASTELAND"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "SCHOOL"
+  },
+  "musicVariant": "warm"
+}

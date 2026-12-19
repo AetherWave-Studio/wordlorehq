@@ -1,7 +1,7 @@
 {
   "_comment": "Episodes held by this channel's media host. Written by scripts/sync-media.mjs; read by reconcileRenders as evidence that a remotely hosted episode exists. Do not hand-edit - regenerate it.",
   "baseUrl": "https://media.aetherwavestudio.com/channels/wordlore/episodes",
-  "updated": "2026-12-12",
+  "updated": "2026-12-19",
   "files": [
     "admiral-2026-10-27.jpg",
     "admiral-2026-10-27.mp4",
@@ -74,6 +74,10 @@
     "january-2026-09-12.mp4",
     "juggernaut-2026-09-07.jpg",
     "juggernaut-2026-09-07.mp4",
+    "jungle-2026-12-19.jpg",
+    "jungle-2026-12-19.mp4",
+    "karaoke-2026-12-19.jpg",
+    "karaoke-2026-12-19.mp4",
     "ketchup-2026-11-12.jpg",
     "ketchup-2026-11-12.mp4",
     "lord-2026-11-21.jpg",
@@ -114,6 +118,8 @@
     "sarcasm-2026-06-05.mp4",
     "sarcophagus-2026-10-03.jpg",
     "sarcophagus-2026-10-03.mp4",
+    "school-2026-12-19.jpg",
+    "school-2026-12-19.mp4",
     "shambles-2026-11-02.jpg",
     "shambles-2026-11-02.mp4",
     "shampoo-2026-10-10.jpg",
@@ -152,6 +158,8 @@
     "whiskey-2026-12-12.jpg",
     "whiskey-2026-12-12.mp4",
     "window-2026-09-12.jpg",
-    "window-2026-09-12.mp4"
+    "window-2026-09-12.mp4",
+    "yacht-2026-12-19.jpg",
+    "yacht-2026-12-19.mp4"
   ]
 }

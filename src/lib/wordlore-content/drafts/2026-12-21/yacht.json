@@ -1,0 +1,30 @@
+{
+  "word": "YACHT",
+  "pronunciation": "/jɒt/",
+  "partOfSpeech": "noun",
+  "definition": "a large and expensive boat used for pleasure cruising or racing",
+  "hook": "The yacht was not built for relaxing. It was built for chasing pirates.",
+  "modernAnchor": "White decks, champagne, a harbor full of money. We call it a yacht.",
+  "origin": {
+    "language": "Dutch",
+    "era": "the Netherlands, the 1500s",
+    "originalWord": "jacht",
+    "originalMeaning": "hunt"
+  },
+  "journey": [
+    "In Dutch, jacht means hunt. A jachtschip was a hunting ship.",
+    "They were light, fast and shallow. The Dutch used them to run down pirates and smugglers along the coast.",
+    "English sailors borrowed the word in the 1550s and never agreed on how to spell it.",
+    "In 1660 the Dutch gave one to King Charles the Second. He raced it for fun, and the hunter became a toy for the rich."
+  ],
+  "payoff": {
+    "setupWord": "YACHT",
+    "connector": "is, literally,",
+    "revelation": "THE HUNT"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "JUNGLE"
+  },
+  "musicVariant": "dark"
+}
