@@ -330,10 +330,9 @@ async function renderVideo(inputArg: string): Promise<void> {
 
   // 4c. Episode thumbnail — the still every platform shows before playback.
   //
-  // Not a frame grab. The video's first frame is deliberately blank (Beat 1's
-  // hook fades in over 12 frames), so a platform left to pick its own thumbnail
-  // shows the background and nothing else - which is what shipped the week this
-  // was added. Beat durations also vary per episode with narration length, so
+  // Not a frame grab. The video now opens on the same word card (OpeningCover in
+  // Composition.tsx) for platforms that take no cover image, but the encoded
+  // video frame is softer than a still. Beat durations also vary per episode with narration length, so
   // there is no fixed timestamp where the word is reliably up.
   //
   // WordloreThumbnail renders Beat 2 held at rest instead: the word in gold

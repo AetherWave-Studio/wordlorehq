@@ -71,6 +71,11 @@ export const totalFramesFromSeconds = (perBeatSeconds: number[]): number => {
  * These are fixed regardless of beat duration.
  */
 export const animation = {
+  /** Opening word card: held, then dissolved into the hook. Frame 0 is the
+   *  cover on Facebook and Threads. */
+  openingCoverHold: 4,
+  openingCoverEnd: 12, // 0.4s
+
   /** Ink-bloom entrance for word reveals. */
   inkBloomFrames: 15, // 0.5s
 

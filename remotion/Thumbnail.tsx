@@ -7,9 +7,7 @@
  * when episodes were uploaded one at a time.
  *
  * It is a composition rather than a frame grab from the video, for two reasons.
- * The video's first frame is deliberately blank - Beat 1's hook fades in over
- * 12 frames - so an automatic first-frame thumbnail is the background and
- * nothing else, which is what shipped this week. And beat durations vary per
+ * A still is sharper than an encoded video frame. And beat durations vary per
  * episode with narration length, so "the frame where the word is up" is not at
  * a fixed timestamp; grabbing one would drift episode to episode.
  *

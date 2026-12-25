@@ -16,20 +16,24 @@
 import React from 'react';
 import {
   AbsoluteFill,
+  Freeze,
   Sequence,
   Audio,
+  interpolate,
   staticFile,
+  useCurrentFrame,
 } from 'remotion';
 
 import { beatBounds, sec, animation } from './tokens/timing';
 
 import { Beat1_Hook } from './beats/Beat1_Hook';
-import { Beat2_WordReveal } from './beats/Beat2_WordReveal';
+import { Beat2_WordReveal, type Beat2Props } from './beats/Beat2_WordReveal';
 import { Beat3_ModernAnchor } from './beats/Beat3_ModernAnchor';
 import { Beat4_OriginSetup } from './beats/Beat4_OriginSetup';
 import { Beat5_Journey } from './beats/Beat5_Journey';
 import { Beat6_Payoff } from './beats/Beat6_Payoff';
 import { Beat7_Outro } from './beats/Beat7_Outro';
+import { WordloreThumbnail, THUMBNAIL_FRAME } from './Thumbnail';
 
 export interface WordloreInput {
   word: string;
@@ -80,6 +84,31 @@ const tryStaticFile = (path: string): string | null => {
   } catch {
     return null;
   }
+};
+
+/**
+ * The word card, laid over the opening frames and dissolved into the hook.
+ *
+ * Facebook and Threads take no cover image from us, and Facebook nearly always
+ * shows the video's own first frame. Beat 1's hook fades in from nothing, so that frame was the brand mark
+ * on an empty background and the whole Facebook reels grid looked blank. An
+ * overlay, so no beat start, audio cue or TikTok cover timestamp moves.
+ */
+const OpeningCover: React.FC<Beat2Props> = (props) => {
+  const frame = useCurrentFrame();
+  const opacity = interpolate(
+    frame,
+    [animation.openingCoverHold, animation.openingCoverEnd],
+    [1, 0],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
+  );
+  return (
+    <AbsoluteFill style={{ opacity }}>
+      <Freeze frame={THUMBNAIL_FRAME}>
+        <WordloreThumbnail {...props} />
+      </Freeze>
+    </AbsoluteFill>
+  );
 };
 
 export const WordloreVideo: React.FC<WordloreInput> = (input) => {
@@ -165,6 +194,16 @@ export const WordloreVideo: React.FC<WordloreInput> = (input) => {
       {/* Beat 7 */}
       <Sequence from={beatStarts[6]} durationInFrames={beatFrames[6]}>
         <Beat7_Outro outro={input.outro} />
+      </Sequence>
+
+      {/* Frame 0 cover for platforms that use the first frame */}
+      <Sequence durationInFrames={animation.openingCoverEnd}>
+        <OpeningCover
+          word={input.word}
+          pronunciation={input.pronunciation}
+          partOfSpeech={input.partOfSpeech}
+          definition={input.definition}
+        />
       </Sequence>
 
       {/* Audio stack — only mounted if assets resolved.
