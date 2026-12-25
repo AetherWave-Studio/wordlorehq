@@ -146,8 +146,8 @@ export async function buildWeekPayload(
         title: episodeTitle(draft),
         mediaUrl: episodeUrl(file!),
         /* The still the platforms show before playback. Without it they take
-           their own first frame, which for this format is the blank one Beat 1
-           fades in from. Only some platforms accept it; the server decides. */
+           a frame of their own choosing. The video opens on the word card so
+           that a first-frame pick still shows the word. Only some platforms accept it; the server decides. */
         thumbnailUrl: thumb ? episodeUrl(thumb) : undefined,
         /* TikTok takes a frame, not an image, so it needs an instant rather
            than the thumbnail above. Prefer the one the render measured for
