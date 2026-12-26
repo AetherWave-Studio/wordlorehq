@@ -1,28 +1,76 @@
 {
   "available": [
     {
-      "word": "AMATEUR",
-      "tier": 4,
-      "language": "Latin",
-      "payoff": "Latin \"amator\" via French, lover, one who does it for love not money"
-    },
-    {
-      "word": "COCONUT",
-      "tier": 1,
-      "language": "Portuguese",
-      "payoff": "Portuguese \"coco,\" a grinning face or bogeyman, for the three holes in the shell"
-    },
-    {
       "word": "THUG",
       "tier": 1,
       "language": "Hindi",
       "payoff": "Hindi \"thag,\" a swindler, the name of the gangs who befriended and robbed travelers"
     },
     {
-      "word": "PARADISE",
+      "word": "EMOJI",
+      "tier": 1,
+      "language": "Japanese",
+      "payoff": "Japanese \"e\" plus \"moji,\" picture character, no relation to emotion"
+    },
+    {
+      "word": "PORCUPINE",
+      "tier": 1,
+      "language": "French",
+      "payoff": "Old French \"porc espin,\" spiny pig"
+    },
+    {
+      "word": "GALAXY",
+      "tier": 1,
+      "language": "Greek",
+      "payoff": "Greek \"galaxias,\" milky, from \"gala,\" milk"
+    },
+    {
+      "word": "DEADLINE",
+      "tier": 1,
+      "language": "American English",
+      "payoff": "a line in Civil War prison camps, cross it and the guards shot you"
+    },
+    {
+      "word": "RANSACK",
       "tier": 2,
-      "language": "Persian",
-      "payoff": "Old Iranian \"pairidaeza,\" a walled enclosure, a royal park behind a wall"
+      "language": "Norse",
+      "payoff": "Old Norse \"rannsaka,\" to search a house"
+    },
+    {
+      "word": "HURRICANE",
+      "tier": 2,
+      "language": "Taino",
+      "payoff": "Taino \"hurakan\" via Spanish, a violent storm, the islanders' own word"
+    },
+    {
+      "word": "PHARAOH",
+      "tier": 2,
+      "language": "Egyptian",
+      "payoff": "Egyptian \"per-aa,\" great house, the palace and not the man"
+    },
+    {
+      "word": "KIOSK",
+      "tier": 2,
+      "language": "Turkish",
+      "payoff": "Turkish \"kosk,\" a garden pavilion or summer palace"
+    },
+    {
+      "word": "GROTESQUE",
+      "tier": 2,
+      "language": "Italian",
+      "payoff": "Italian \"grottesco,\" of the cave, for paintings found in buried Roman rooms"
+    },
+    {
+      "word": "ZERO",
+      "tier": 2,
+      "language": "Arabic",
+      "payoff": "Arabic \"sifr,\" empty, the same source as cipher"
+    },
+    {
+      "word": "WALRUS",
+      "tier": 3,
+      "language": "Dutch",
+      "payoff": "Dutch \"walrus,\" whale horse"
     }
   ],
   "used": [
@@ -490,6 +538,26 @@
       "word": "YACHT",
       "week": "2026-12-21",
       "drafted": "2026-12-19"
+    },
+    {
+      "word": "COCONUT",
+      "week": "2026-12-28",
+      "drafted": "2026-12-26"
+    },
+    {
+      "word": "CLOUD",
+      "week": "2026-12-28",
+      "drafted": "2026-12-26"
+    },
+    {
+      "word": "PARADISE",
+      "week": "2026-12-28",
+      "drafted": "2026-12-26"
+    },
+    {
+      "word": "AMATEUR",
+      "week": "2026-12-28",
+      "drafted": "2026-12-26"
     }
   ]
 }

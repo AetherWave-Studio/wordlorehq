@@ -1,5 +1,5 @@
 {
-  "currentWeek": "2026-12-21",
+  "currentWeek": "2026-12-28",
   "weeks": {
     "2026-05-18": {
       "status": "ready",
@@ -470,6 +470,29 @@
         "school": 8434,
         "karaoke": 9485,
         "yacht": 8118
+      }
+    },
+    "2026-12-28": {
+      "status": "ready",
+      "words": [
+        "coconut",
+        "cloud",
+        "paradise",
+        "amateur"
+      ],
+      "renders": {
+        "coconut": "done",
+        "cloud": "done",
+        "amateur": "done",
+        "paradise": "done"
+      },
+      "publishes": {},
+      "renderDate": "2026-12-26",
+      "covers": {
+        "coconut": 9051,
+        "cloud": 7044,
+        "amateur": 7721,
+        "paradise": 5206
       }
     }
   }

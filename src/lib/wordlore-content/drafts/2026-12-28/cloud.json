@@ -1,0 +1,30 @@
+{
+  "word": "CLOUD",
+  "pronunciation": "/klaʊd/",
+  "partOfSpeech": "noun",
+  "definition": "a visible mass of water droplets floating in the sky",
+  "hook": "For centuries, a cloud was something you could stand on.",
+  "modernAnchor": "Soft, white, drifting, weightless. The lightest thing in the sky. We call it a cloud.",
+  "origin": {
+    "language": "Old English",
+    "era": "early medieval England",
+    "originalWord": "clud",
+    "originalMeaning": "a mass of rock, a hill"
+  },
+  "journey": [
+    "In Old English, a clud was a rock. A heavy lump of stone, or a whole hill of it.",
+    "The thing in the sky had a different name. It was wolcen, which survives in the old word welkin.",
+    "Around 1300, people in the south of England began using the rock word for the sky.",
+    "Nobody wrote down why. The likely reason is the shape. Great grey heaps, piled up like stone on the horizon."
+  ],
+  "payoff": {
+    "setupWord": "CLOUD",
+    "connector": "is, literally,",
+    "revelation": "A ROCK"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "PARADISE"
+  },
+  "musicVariant": "warm"
+}
