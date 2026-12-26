@@ -1,0 +1,30 @@
+{
+  "word": "PARADISE",
+  "pronunciation": "/ˈpær.ə.daɪs/",
+  "partOfSpeech": "noun",
+  "definition": "a place of perfect happiness and beauty, or heaven itself",
+  "hook": "Paradise began as a wall.",
+  "modernAnchor": "White sand, clear water, no phone signal. Or the place good souls go. We call it paradise.",
+  "origin": {
+    "language": "Old Iranian",
+    "era": "the Persian Empire",
+    "originalWord": "pairidaeza",
+    "originalMeaning": "a walled enclosure"
+  },
+  "journey": [
+    "In Old Iranian, pairi meant around, and daeza meant a wall. Together, a place walled in.",
+    "Persian kings built them as royal parks. Shade, water and wild game, shut away behind the wall.",
+    "The Greek soldier Xenophon saw those parks around 400 BC, and carried the word home as paradeisos.",
+    "When Jewish scholars translated Genesis into Greek, they used it for the Garden of Eden. The royal park became heaven."
+  ],
+  "payoff": {
+    "setupWord": "PARADISE",
+    "connector": "is, literally,",
+    "revelation": "A WALLED ENCLOSURE"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "AMATEUR"
+  },
+  "musicVariant": "warm"
+}

@@ -1,0 +1,30 @@
+{
+  "word": "COCONUT",
+  "pronunciation": "/ˈkəʊ.kə.nʌt/",
+  "partOfSpeech": "noun",
+  "definition": "the large, hard-shelled seed of a tropical palm, with white flesh and sweet water inside",
+  "hook": "The coconut is named after a monster that was used to frighten children.",
+  "modernAnchor": "A beach, a straw, a hard brown shell. Nothing about it looks dangerous. We call it a coconut.",
+  "origin": {
+    "language": "Portuguese",
+    "era": "the 1500s",
+    "originalWord": "coco",
+    "originalMeaning": "a bogeyman, a grinning face"
+  },
+  "journey": [
+    "In Portugal, the coco was a bogeyman. Parents used it to scare children into behaving.",
+    "Then Portuguese sailors reached the Indian Ocean and picked up a strange, hairy brown nut.",
+    "At one end of the shell were three dark holes. Two eyes and an open mouth.",
+    "In the 1550s the historian Barros wrote down the reason for the name. The nut had a face, and the face was the coco."
+  ],
+  "payoff": {
+    "setupWord": "COCONUT",
+    "connector": "is, literally,",
+    "revelation": "A GRINNING FACE"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "CLOUD"
+  },
+  "musicVariant": "dark"
+}

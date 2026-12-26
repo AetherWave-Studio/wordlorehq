@@ -279,3 +279,33 @@ day, spending two of the Latin-family backlog. That leaves `available` at 12
 entries across 11 families with 6 Tier 1 words, which is three clean weeks.
 Every payoff above is a standard dictionary etymology, but the drafting run
 should still check its own source before writing the episode.
+
+
+## Refill batch (added 2026-12-26, pool down to 4)
+
+`available` held 4 entries, four families, two Tier 1. It could make exactly
+one week and nothing after it. Added twelve words from twelve families, five of
+them Tier 1. None of those families were in the pool:
+
+| Word | Tier | Language | Payoff |
+|---|---|---|---|
+| **CLOUD** | 1 | Old English | *clud*, a rock or hill. The sky took the word around 1300, replacing *wolcen* |
+| **EMOJI** | 1 | Japanese | *e* + *moji*, picture character. Any likeness to "emotion" is coincidence |
+| **PORCUPINE** | 1 | French | Old French *porc espin*, spiny pig |
+| **GALAXY** | 1 | Greek | *galaxias*, milky, from *gala*, milk |
+| **DEADLINE** | 1 | American English | a line in Civil War prison camps, cross it and the guards shot you |
+| **RANSACK** | 2 | Norse | *rannsaka*, to search a house |
+| **HURRICANE** | 2 | Taino | *hurakan* via Spanish, a violent storm |
+| **PHARAOH** | 2 | Egyptian | *per-aa*, great house, the palace and not the man |
+| **KIOSK** | 2 | Turkish | *kosk*, a garden pavilion, itself from Persian |
+| **GROTESQUE** | 2 | Italian | *grottesco*, of the cave, for paintings found in buried Roman rooms |
+| **ZERO** | 2 | Arabic | *sifr*, empty, the same source as cipher |
+| **WALRUS** | 3 | Dutch | *walrus*, whale horse, probably flipped from Norse *hrosshvalr*, horse whale |
+
+COCONUT, CLOUD, PARADISE and AMATEUR were taken into week 2026-12-28 the same
+day. That leaves `available` at 12 entries across 12 families with 5 Tier 1
+words, which is three clean weeks.
+
+Points to say out loud when drafting: DEADLINE also had a separate printing
+sense, and how the prison line became a due date is debated. WALRUS has a rival
+"shore giant" theory. HURRICANE may have named a storm spirit, not just a storm.

@@ -1,0 +1,30 @@
+{
+  "word": "AMATEUR",
+  "pronunciation": "/ˈæm.ə.tər/",
+  "partOfSpeech": "noun",
+  "definition": "a person who does something for pleasure and not as a paid job",
+  "hook": "Amateur sounds like an insult. It started as a love story.",
+  "modernAnchor": "A shaky swing, a burnt cake, a blurry photo. We shrug and say it. Amateur.",
+  "origin": {
+    "language": "Latin",
+    "era": "ancient Rome",
+    "originalWord": "amator",
+    "originalMeaning": "a lover"
+  },
+  "journey": [
+    "In Latin, amare means to love. An amator was a lover, someone devoted to a person or a thing.",
+    "French turned it into amateur. A lover of music, a lover of art, a lover of wine.",
+    "English borrowed it in the late 1700s, and at first it was simply someone with a taste for something.",
+    "But a person who works for love is not paid for it. Slowly, unpaid came to sound like unskilled."
+  ],
+  "payoff": {
+    "setupWord": "AMATEUR",
+    "connector": "is, literally,",
+    "revelation": "ONE WHO LOVES"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "COCONUT"
+  },
+  "musicVariant": "warm"
+}
