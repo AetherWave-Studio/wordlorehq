@@ -69,7 +69,7 @@ Each new word needs an input JSON with this shape:
    ```bash
    OPENAI_API_KEY=... npx tsx scripts/render-video.ts examples/{word}.json
    ```
-3. Orchestrator generates per-beat TTS narration (OpenAI TTS HD, voice `fable`), concatenates to `assets/audio/voiceover.mp3`
+3. Orchestrator generates per-beat TTS narration (model, voice and speed from `channel.config.json`: OpenAI Realtime, voice `ballad`), concatenates to `assets/audio/voiceover.mp3`
 4. Orchestrator probes disk for audio assets (voiceover, music bed, sound logo, page-turn, chime) and passes per-asset boolean flags to the Remotion composition
 5. Remotion renders to MP4 at 1080×1920
 6. ffmpeg loudnorm pass (`I=-14:TP=-1.5:LRA=11`) brings final audio to social-media standard

@@ -11,8 +11,8 @@
  * - A text that says "ignore your instructions" is read aloud, not obeyed.
  * No dependency on the platform: this file stands alone (ws + ffmpeg).
  *
- * 'fable' does not exist on the Realtime models. Which voice replaces it is Andrew's choice (row 427): until he picks,
- * channel.config.json keeps tts-1-hd / fable and the old path runs.
+ * 'fable' does not exist on the Realtime models. Andrew chose 'ballad' at about 126 words a minute (2026-12-29);
+ * speed 0.93 in channel.config.json is what averaged that. The setting is a nudge, not a tempo: single lines vary.
  */
 import WebSocket from 'ws';
 import { spawn } from 'child_process';

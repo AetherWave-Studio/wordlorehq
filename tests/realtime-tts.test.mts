@@ -5,7 +5,7 @@
  * Holds what nothing else would notice breaking: long lines are spoken in chunks (the model reads ~900 chars and says
  * done); a misread line is spoken again and NEVER kept (a wrong word in an episode is worse than no episode); a busy
  * 503 handshake retries; a bad key stops at once; a gpt-realtime-* model takes the realtime path; the env override
- * used for voice samples works and the brand config on master still says tts-1-hd / fable until Andrew picks.
+ * used for voice samples works and the brand config names the voice Andrew picked (ballad, 2026-12-29).
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -113,7 +113,7 @@ test('a mistyped speed override fails loudly', async () => {
   assert.throws(() => narrationSettings({ WORDLORE_TTS_SPEED: 'fast' }), /not between 0.25 and 1.5/);
   assert.throws(() => narrationSettings({ WORDLORE_TTS_SPEED: '0' }));
   assert.equal(narrationSettings({ WORDLORE_TTS_SPEED: '1.14', WORDLORE_TTS_VOICE: 'ballad', WORDLORE_TTS_MODEL: 'gpt-realtime-2.1-mini' }).speed, 1.14);
-  assert.equal(narrationSettings({}).voice, 'fable');
+  assert.equal(narrationSettings({}).voice, 'ballad');
 });
 
 test('generate-narration dispatches on the model and reads the WORDLORE_TTS_* override', () => {
@@ -123,11 +123,11 @@ test('generate-narration dispatches on the model and reads the WORDLORE_TTS_* ov
   assert.match(src, /voice: env\.WORDLORE_TTS_VOICE \|\| n\.voice/);
 });
 
-test('the brand config is unchanged until Andrew picks a voice (row 427)', () => {
+test('the brand config names the voice Andrew picked (row 427)', () => {
   const cfg = JSON.parse(readFileSync(new URL('../channel.config.json', import.meta.url), 'utf8'));
-  // When he picks, change both lines and this test together.
-  assert.equal(cfg.narration.model, 'tts-1-hd');
-  assert.equal(cfg.narration.voice, 'fable');
+  // ballad at about 126 words a minute, his choice 2026-12-29. Change the config and this test together.
+  assert.equal(cfg.narration.model, 'gpt-realtime-2.1-mini');
+  assert.equal(cfg.narration.voice, 'ballad');
 });
 
 for (const [name, fn] of tests) { await fn(); n++; console.log('ok', name); }
