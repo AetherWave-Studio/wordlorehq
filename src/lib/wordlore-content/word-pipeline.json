@@ -7,30 +7,6 @@
       "payoff": "Hindi \"thag,\" a swindler, the name of the gangs who befriended and robbed travelers"
     },
     {
-      "word": "EMOJI",
-      "tier": 1,
-      "language": "Japanese",
-      "payoff": "Japanese \"e\" plus \"moji,\" picture character, no relation to emotion"
-    },
-    {
-      "word": "PORCUPINE",
-      "tier": 1,
-      "language": "French",
-      "payoff": "Old French \"porc espin,\" spiny pig"
-    },
-    {
-      "word": "GALAXY",
-      "tier": 1,
-      "language": "Greek",
-      "payoff": "Greek \"galaxias,\" milky, from \"gala,\" milk"
-    },
-    {
-      "word": "DEADLINE",
-      "tier": 1,
-      "language": "American English",
-      "payoff": "a line in Civil War prison camps, cross it and the guards shot you"
-    },
-    {
       "word": "RANSACK",
       "tier": 2,
       "language": "Norse",
@@ -558,6 +534,26 @@
       "word": "AMATEUR",
       "week": "2026-12-28",
       "drafted": "2026-12-26"
+    },
+    {
+      "word": "DEADLINE",
+      "week": "2027-01-04",
+      "drafted": "2026-12-29"
+    },
+    {
+      "word": "GALAXY",
+      "week": "2027-01-04",
+      "drafted": "2026-12-29"
+    },
+    {
+      "word": "EMOJI",
+      "week": "2027-01-04",
+      "drafted": "2026-12-29"
+    },
+    {
+      "word": "PORCUPINE",
+      "week": "2027-01-04",
+      "drafted": "2026-12-29"
     }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "word": "DEADLINE",
+  "pronunciation": "/ˈdɛd.laɪn/",
+  "partOfSpeech": "noun",
+  "definition": "the latest time by which something must be finished",
+  "hook": "This word once got prisoners shot.",
+  "modernAnchor": "The report due Friday. The form due at midnight. We dread it, and we call it a deadline.",
+  "origin": {
+    "language": "American English",
+    "era": "the Civil War, the 1860s",
+    "originalWord": "dead line",
+    "originalMeaning": "a line prisoners must not cross"
+  },
+  "journey": [
+    "In 1864, thousands of captured Union soldiers were held in an open stockade at Andersonville, Georgia.",
+    "Inside the wall ran a low wooden rail. The prisoners called it the dead line.",
+    "Step over it, or even reach across it, and the guards in the towers could shoot.",
+    "By the early 1900s, American newspapers were using the word for a time limit. Miss it, and your story was dead."
+  ],
+  "payoff": {
+    "setupWord": "DEADLINE",
+    "connector": "is, literally,",
+    "revelation": "A LINE YOU DIE FOR CROSSING"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "GALAXY"
+  },
+  "musicVariant": "dark"
+}
