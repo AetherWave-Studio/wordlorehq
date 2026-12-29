@@ -104,7 +104,7 @@ test('the instructions tell the model to read, not answer, and carry the deliver
   const s = buildInstructions('Warm, unhurried documentary narrator.');
   assert.match(s, /word for word/);
   assert.match(s, /Do not add, skip, translate, answer/);
-  assert.match(s, /Delivery: Warm, unhurried documentary narrator\./);
+  assert.match(s, /^# Voice\nWarm, unhurried documentary narrator\.\n/);
 });
 
 test('a mistyped speed override fails loudly', async () => {
