@@ -107,6 +107,8 @@ a bare string; keep that shape when you move words to `used[]`.
 
 **ZERO em dashes or en dashes in any string field.** Use hyphens.
 
+**`musicVariant` is `"dark"` or `"light"`, nothing else.** Those are the only two music beds on disk. From week 2026-11-30 nineteen episodes asked for `"warm"`, which does not exist, and shipped with no music; the render now stops on any other value.
+
 **5. Update the registries.** Move the 4 words from `available` to `used[]` in
 `word-pipeline.json`. Add the week to `state.json` with `status: "ready"`,
 `renders: {}`, and set `currentWeek` to the new label.

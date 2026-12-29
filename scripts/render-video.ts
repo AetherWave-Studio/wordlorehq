@@ -31,7 +31,7 @@
 import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
-import { generateNarration, generateTrailerNarration } from './generate-narration';
+import { generateNarration, generateTrailerNarration, narrationSettings } from './generate-narration';
 import type { WordloreInput } from '../remotion/Composition';
 import type { TrailerInput } from '../remotion/Trailer';
 import { coverTimestampMsFrom, beatBounds } from '../remotion/tokens/timing';
@@ -242,19 +242,32 @@ function recordEpisodeRendered(
   }
 }
 
+/** The music beds on disk. An episode's musicVariant must name one of them. */
+export const MUSIC_VARIANTS = ['dark', 'light'] as const;
+/** Row 427: a missing bed used to be skipped quietly. From week 2026-11-30 nineteen episodes asked for "warm", which
+ *  does not exist, and shipped with no music. A bed that is not on disk now stops the render, before any TTS spend. */
+export function assertMusicBed(variant: string, assetsDir: string): void {
+  const file = path.join(assetsDir, `music-bed-${variant}.mp3`);
+  if (!(MUSIC_VARIANTS as readonly string[]).includes(variant) || !fs.existsSync(file)) {
+    throw new Error(`musicVariant "${variant}" has no music bed (expected one of: ${MUSIC_VARIANTS.join(', ')}). Fix the episode JSON; refusing to render it silent.`);
+  }
+}
+
 async function renderVideo(inputArg: string): Promise<void> {
   const inputPath = resolveInputPath(inputArg);
   const input: WordloreInput = JSON.parse(fs.readFileSync(inputPath, 'utf-8'));
   const wordSlug = input.word.toLowerCase().replace(/\s+/g, '-');
   const date = new Date().toISOString().slice(0, 10);
   const musicVariant = input.musicVariant ?? 'dark';
+  assertMusicBed(musicVariant, ASSETS_DIR);
 
   console.log(`\n=== Rendering Wordlore: ${input.word} ===\n`);
   console.log(`  input:  ${inputPath}`);
   console.log(`  output: ${EPISODES_DIR}`);
 
   // 1. Narration
-  console.log('\n[1/4] Generating narration via OpenAI TTS HD (voice: fable, speed 0.85)');
+  const nar = narrationSettings();
+  console.log(`\n[1/4] Generating narration (model ${nar.model}, voice ${nar.voice}, speed ${nar.speed})`);
   const { beatDurationsSec: rawDurations } = await generateNarration(inputPath, ASSETS_DIR);
   const beatDurationsSec = applyBeatBounds(rawDurations);
   const fmt = (a: number[]) => a.map((x) => x.toFixed(2)).join(', ');
