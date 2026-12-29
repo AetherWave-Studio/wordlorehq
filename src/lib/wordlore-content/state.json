@@ -1,5 +1,5 @@
 {
-  "currentWeek": "2026-12-28",
+  "currentWeek": "2027-01-04",
   "weeks": {
     "2026-05-18": {
       "status": "ready",
@@ -494,6 +494,17 @@
         "amateur": 7721,
         "paradise": 5206
       }
+    },
+    "2027-01-04": {
+      "status": "ready",
+      "words": [
+        "deadline",
+        "galaxy",
+        "emoji",
+        "porcupine"
+      ],
+      "renders": {},
+      "publishes": {}
     }
   }
 }

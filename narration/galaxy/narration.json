@@ -1,0 +1,22 @@
+{
+  "word": "GALAXY",
+  "settings": {
+    "model": "gpt-realtime-2.1-mini",
+    "voice": "ballad",
+    "speed": 0.93,
+    "style": "Subdued, composed narrator on a quiet late-evening radio programme. Energy low, 3 out of 10. Stay in the lower part of your range, almost level. Never punch a word, never sound amazed, delighted or theatrical. Let sentences settle downward, softly.",
+    "pitch": {
+      "range": 0.75,
+      "shift": -0.3
+    }
+  },
+  "lines": [
+    "There is milk hiding in the word galaxy.",
+    "GALAXY. noun. a vast system of stars, gas and dust held together by gravity.",
+    "Billions of stars, turning in the dark. The biggest thing most of us can name. We call it a galaxy.",
+    "From Greek, around ancient Greece, the word was galaxias - milky.",
+    "The Greeks saw a pale band across the night sky, and called it the milky circle. Gala means milk. Their myth said it was spilled. The goddess Hera pushed the baby Heracles from her breast, and her milk sprayed across the heavens. For centuries the word meant just one thing, the Milky Way itself, that pale band of stars. Then in the 1920s, Edwin Hubble showed that other galaxies lay far beyond ours. The milk had company.",
+    "Your GALAXY is, literally, MILKY.",
+    "Every word has a story. Tomorrow: EMOJI."
+  ]
+}

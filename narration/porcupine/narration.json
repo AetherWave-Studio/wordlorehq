@@ -1,0 +1,22 @@
+{
+  "word": "PORCUPINE",
+  "settings": {
+    "model": "gpt-realtime-2.1-mini",
+    "voice": "ballad",
+    "speed": 0.93,
+    "style": "Subdued, composed narrator on a quiet late-evening radio programme. Energy low, 3 out of 10. Stay in the lower part of your range, almost level. Never punch a word, never sound amazed, delighted or theatrical. Let sentences settle downward, softly.",
+    "pitch": {
+      "range": 0.75,
+      "shift": -0.3
+    }
+  },
+  "lines": [
+    "There is a pig inside every porcupine.",
+    "PORCUPINE. noun. a large rodent covered in sharp, protective quills.",
+    "Small eyes, slow walk, thousands of needles. Nobody hugs one twice. We call it a porcupine.",
+    "From Old French, around the Middle Ages, the word was porc espin - a spiny pig.",
+    "In Latin, porcus was a pig, and spina was a thorn. French joined them into porc espin. It is not a pig at all. It is a rodent, closer to a guinea pig than to anything on a farm. English borrowed the name and could not settle on a spelling. Shakespeare wrote porpentine. He put it in Hamlet, where a ghost story makes your hair stand up like quills. The pig stayed in the name.",
+    "Your PORCUPINE is, literally, A SPINY PIG.",
+    "Every word has a story. Tomorrow: DEADLINE."
+  ]
+}

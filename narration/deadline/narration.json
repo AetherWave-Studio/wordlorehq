@@ -1,0 +1,22 @@
+{
+  "word": "DEADLINE",
+  "settings": {
+    "model": "gpt-realtime-2.1-mini",
+    "voice": "ballad",
+    "speed": 0.93,
+    "style": "Subdued, composed narrator on a quiet late-evening radio programme. Energy low, 3 out of 10. Stay in the lower part of your range, almost level. Never punch a word, never sound amazed, delighted or theatrical. Let sentences settle downward, softly.",
+    "pitch": {
+      "range": 0.75,
+      "shift": -0.3
+    }
+  },
+  "lines": [
+    "This word once got prisoners shot.",
+    "DEADLINE. noun. the latest time by which something must be finished.",
+    "The report due Friday. The form due at midnight. We dread it, and we call it a deadline.",
+    "From American English, around the Civil War, the 1860s, the word was dead line - a line prisoners must not cross.",
+    "In 1864, thousands of captured Union soldiers were held in an open stockade at Andersonville, Georgia. Inside the wall ran a low wooden rail. The prisoners called it the dead line. Step over it, or even reach across it, and the guards in the towers could shoot. By the early 1900s, American newspapers were using the word for a time limit. Miss it, and your story was dead.",
+    "Your DEADLINE is, literally, A LINE YOU DIE FOR CROSSING.",
+    "Every word has a story. Tomorrow: GALAXY."
+  ]
+}

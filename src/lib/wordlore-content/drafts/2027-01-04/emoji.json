@@ -1,0 +1,30 @@
+{
+  "word": "EMOJI",
+  "pronunciation": "/ɪˈmoʊ.dʒi/",
+  "partOfSpeech": "noun",
+  "definition": "a small digital picture used in messages to show a feeling or idea",
+  "hook": "Emoji has nothing to do with emotion.",
+  "modernAnchor": "A crying face. A red heart. A thumbs up that somehow feels rude. We call them emoji.",
+  "origin": {
+    "language": "Japanese",
+    "era": "the early days of mobile phones",
+    "originalWord": "emoji",
+    "originalMeaning": "a picture character"
+  },
+  "journey": [
+    "It looks like a cousin of emotion, or of emoticon. It is neither. The match is pure coincidence.",
+    "In Japanese, the E means picture, and moji means a written character.",
+    "In 1999, a Japanese phone company released a set of 176 of them, each drawn on a tiny grid of dots.",
+    "Around 2010 they joined the world standard for text, and soon they were on phones everywhere. The Japanese name came with them."
+  ],
+  "payoff": {
+    "setupWord": "EMOJI",
+    "connector": "is, literally,",
+    "revelation": "A PICTURE CHARACTER"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "PORCUPINE"
+  },
+  "musicVariant": "light"
+}

@@ -1,0 +1,22 @@
+{
+  "word": "EMOJI",
+  "settings": {
+    "model": "gpt-realtime-2.1-mini",
+    "voice": "ballad",
+    "speed": 0.93,
+    "style": "Subdued, composed narrator on a quiet late-evening radio programme. Energy low, 3 out of 10. Stay in the lower part of your range, almost level. Never punch a word, never sound amazed, delighted or theatrical. Let sentences settle downward, softly.",
+    "pitch": {
+      "range": 0.75,
+      "shift": -0.3
+    }
+  },
+  "lines": [
+    "Emoji has nothing to do with emotion.",
+    "EMOJI. noun. a small digital picture used in messages to show a feeling or idea.",
+    "A crying face. A red heart. A thumbs up that somehow feels rude. We call them emoji.",
+    "From Japanese, around the early days of mobile phones, the word was emoji - a picture character.",
+    "It looks like a cousin of emotion, or of emoticon. It is neither. The match is pure coincidence. In Japanese, the E means picture, and moji means a written character. In 1999, a Japanese phone company released a set of 176 of them, each drawn on a tiny grid of dots. Around 2010 they joined the world standard for text, and soon they were on phones everywhere. The Japanese name came with them.",
+    "Your EMOJI is, literally, A PICTURE CHARACTER.",
+    "Every word has a story. Tomorrow: PORCUPINE."
+  ]
+}
