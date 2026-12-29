@@ -1,5 +1,5 @@
 {
-  "currentWeek": "2026-12-28",
+  "currentWeek": "2027-01-04",
   "weeks": {
     "2026-05-18": {
       "status": "ready",
@@ -493,6 +493,29 @@
         "cloud": 7044,
         "amateur": 7721,
         "paradise": 5206
+      }
+    },
+    "2027-01-04": {
+      "status": "ready",
+      "words": [
+        "deadline",
+        "galaxy",
+        "emoji",
+        "porcupine"
+      ],
+      "renders": {
+        "deadline": "done",
+        "galaxy": "done",
+        "emoji": "done",
+        "porcupine": "done"
+      },
+      "publishes": {},
+      "renderDate": "2026-12-29",
+      "covers": {
+        "deadline": 6435,
+        "galaxy": 7769,
+        "emoji": 6537,
+        "porcupine": 6591
       }
     }
   }

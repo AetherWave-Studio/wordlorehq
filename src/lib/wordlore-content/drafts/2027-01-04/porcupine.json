@@ -1,0 +1,30 @@
+{
+  "word": "PORCUPINE",
+  "pronunciation": "/ˈpɔːr.kjə.paɪn/",
+  "partOfSpeech": "noun",
+  "definition": "a large rodent covered in sharp, protective quills",
+  "hook": "There is a pig inside every porcupine.",
+  "modernAnchor": "Small eyes, slow walk, thousands of needles. Nobody hugs one twice. We call it a porcupine.",
+  "origin": {
+    "language": "Old French",
+    "era": "the Middle Ages",
+    "originalWord": "porc espin",
+    "originalMeaning": "a spiny pig"
+  },
+  "journey": [
+    "In Latin, porcus was a pig, and spina was a thorn. French joined them into porc espin.",
+    "It is not a pig at all. It is a rodent, closer to a guinea pig than to anything on a farm.",
+    "English borrowed the name and could not settle on a spelling. Shakespeare wrote porpentine.",
+    "He put it in Hamlet, where a ghost story makes your hair stand up like quills. The pig stayed in the name."
+  ],
+  "payoff": {
+    "setupWord": "PORCUPINE",
+    "connector": "is, literally,",
+    "revelation": "A SPINY PIG"
+  },
+  "outro": {
+    "type": "tease",
+    "nextWord": "DEADLINE"
+  },
+  "musicVariant": "light"
+}
