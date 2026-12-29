@@ -39,16 +39,20 @@ const edit = (fn: (m: Record<string, unknown>) => void) => {
 try {
   test('a recording of this script in the channel voice is accepted', () => {
     assertReadyNarration(input, ready);
-    assert.equal(JSON.parse(fs.readFileSync(manifest, 'utf-8')).voice, narrationSettings().voice);
+    assert.equal(JSON.parse(fs.readFileSync(manifest, 'utf-8')).settings.voice, narrationSettings().voice);
   });
   test('a script edited after its recording is refused', () => {
     assert.throws(() => assertReadyNarration({ ...input, hook: `${input.hook} Really.` }, ready), /beat 1 does not match/);
   });
   test('a recording in another voice or pace is refused', () => {
-    edit((m) => { m.voice = 'cedar'; });
+    edit((m) => { m.settings = { ...narrationSettings(), voice: 'cedar' }; });
     assert.throws(() => assertReadyNarration(input, ready), /voice "cedar"/);
-    edit((m) => { m.voice = narrationSettings().voice; m.speed = 1; });
-    assert.throws(() => assertReadyNarration(input, ready), /speed "1"/);
+    edit((m) => { m.settings = { ...narrationSettings(), speed: 1 }; });
+    assert.throws(() => assertReadyNarration(input, ready), /speed 1/);
+  });
+  test('a recording without the subdued pitch setting is refused', () => {
+    edit((m) => { m.settings = { ...narrationSettings(), pitch: undefined }; });
+    assert.throws(() => assertReadyNarration(input, ready), /made with pitch undefined/);
   });
   test('a missing or empty line is refused', () => {
     fs.writeFileSync(path.join(ready, 'beat-6.wav'), '');

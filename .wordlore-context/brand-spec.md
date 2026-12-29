@@ -5,7 +5,7 @@
 - **Channel name:** Wordlore (one word, never "Word Lore" or "WordLore")
 - **Tagline:** "Every word has a story."
 - **Voice:** Conspiratorial-knowing storyteller. Mid-pace narration (~126 wpm). Lets the audience in on a secret. Anti-academic, pro-story. Restrained — no emojis, no clickbait phrasing, no exclamation points.
-- **TTS voice (for narration):** OpenAI `gpt-realtime-2.1-mini`, voice `ballad`, speed 0.93 (averages about 126 wpm across an episode; single lines vary). Chosen by Andrew 2026-12-29; replaced `tts-1-hd` / `fable`, which OpenAI retires 2027-01-06
+- **TTS voice (for narration):** OpenAI `gpt-realtime-2.1-mini`, voice `ballad`, speed 0.93, slightly subdued (delivery note plus pitch swings narrowed to 75% after recording, `narration.pitch`; averages about 126 wpm across an episode; single lines vary). Chosen by Andrew 2026-12-29; replaced `tts-1-hd` / `fable`, which OpenAI retires 2027-01-06
 
 ## Color palette (locked)
 

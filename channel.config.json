@@ -33,7 +33,9 @@
   "narration": {
     "model": "gpt-realtime-2.1-mini",
     "voice": "ballad",
-    "speed": 0.93
+    "speed": 0.93,
+    "style": "Subdued, composed narrator on a quiet late-evening radio programme. Energy low, 3 out of 10. Stay in the lower part of your range, almost level. Never punch a word, never sound amazed, delighted or theatrical. Let sentences settle downward, softly.",
+    "pitch": { "range": 0.75, "shift": -0.3 }
   },
   "captions": {
     "titlePattern": "{WORD} literally means \"{revelation}\"",

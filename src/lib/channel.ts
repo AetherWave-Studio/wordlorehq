@@ -82,6 +82,11 @@ export type ChannelConfig = {
      * instructions instead of a fixed voice style. Ignored by tts-1 models.
      */
     style?: string;
+    /**
+     * Calms the recorded voice: `range` is the share of its pitch swings kept
+     * (1 = untouched), `shift` moves it in semitones. Realtime models only.
+     */
+    pitch?: { range: number; shift: number };
   };
   captions: {
     /**

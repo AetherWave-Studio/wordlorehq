@@ -24,6 +24,7 @@ import { execSync } from 'child_process';
 import type { WordloreInput } from '../remotion/Composition';
 import { channel } from '../src/lib/channel';
 import { isRealtimeModel, realtimeLineToWav } from './lib/realtime-tts';
+import { softenPitch } from './lib/soften-pitch';
 
 // Load .env, overriding the shell env. On Andrew's workstation the shell
 // OPENAI_API_KEY is stale/revoked; the valid key lives in a gitignored .env.
@@ -97,6 +98,7 @@ export function narrationSettings(env: Record<string, string | undefined> = proc
     voice: env.WORDLORE_TTS_VOICE || n.voice,
     speed,
     style: env.WORDLORE_TTS_STYLE ?? n.style,
+    pitch: n.pitch,
   };
 }
 
@@ -106,6 +108,7 @@ async function generateBeatAudio(text: string, outputPath: string): Promise<void
   // over a Realtime session, so a gpt-realtime-* model takes the other path.
   if (isRealtimeModel(n.model)) {
     await realtimeLineToWav(text, outputPath, n);
+    if (n.pitch) softenPitch(outputPath, n.pitch);
     return;
   }
   const response = await openai().audio.speech.create({
@@ -221,7 +224,6 @@ export const NARRATION_MANIFEST = 'narration.json';
 
 export function saveReadyNarration(inputPath: string, audioDir: string, outDir: string): void {
   const input: WordloreInput = JSON.parse(fs.readFileSync(inputPath, 'utf-8'));
-  const { model, voice, speed } = narrationSettings();
   const scripts = buildScripts(input);
   fs.mkdirSync(outDir, { recursive: true });
   for (const { beat } of scripts) {
@@ -229,7 +231,7 @@ export function saveReadyNarration(inputPath: string, audioDir: string, outDir: 
   }
   fs.writeFileSync(
     path.join(outDir, NARRATION_MANIFEST),
-    `${JSON.stringify({ word: input.word, model, voice, speed, lines: scripts.map((s) => s.text) }, null, 2)}\n`,
+    `${JSON.stringify({ word: input.word, settings: narrationSettings(), lines: scripts.map((s) => s.text) }, null, 2)}\n`,
   );
 }
 
@@ -239,8 +241,9 @@ export function assertReadyNarration(input: WordloreInput, readyDir: string): vo
   if (!fs.existsSync(manifestPath)) throw new Error(`no ${NARRATION_MANIFEST} in ${readyDir}`);
   const made = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
   const want = narrationSettings();
-  for (const key of ['model', 'voice', 'speed'] as const) {
-    if (made[key] !== want[key]) throw new Error(`ready narration was made with ${key} "${made[key]}", the channel uses "${want[key]}"`);
+  for (const key of ['model', 'voice', 'speed', 'style', 'pitch'] as const) {
+    const [was, now] = [JSON.stringify(made.settings?.[key]), JSON.stringify(want[key])];
+    if (was !== now) throw new Error(`ready narration was made with ${key} ${was}, the channel uses ${now}`);
   }
   for (const { beat, text } of buildScripts(input)) {
     if (made.lines?.[beat - 1] !== text) throw new Error(`ready narration for beat ${beat} does not match the script; make it again`);
