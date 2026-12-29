@@ -2,7 +2,7 @@
  * generate-narration.ts — vendored into the wordlorehq repo from the local skill.
  *
  * Reads a Wordlore input JSON, stitches per-beat narration scripts per the
- * formulas in the Wordlore brand spec, calls OpenAI TTS HD with voice "fable",
+ * formulas in the Wordlore brand spec, calls the OpenAI voice in channel.config.json,
  * writes per-beat WAVs, measures their durations, concatenates them into a
  * single `remotion/assets/audio/voiceover.mp3`, and returns the duration array
  * for the render step to use as `beatDurationsSec`.
@@ -231,7 +231,7 @@ export interface TrailerNarrationResult {
 
 /**
  * Generate the 7 trailer beat WAVs + a concatenated trailer-voiceover.mp3.
- * Uses the same OpenAI TTS HD / fable / 0.85 speed settings as the main
+ * Uses the same channel.config.json narration settings as the main
  * narrator, so the trailer voice matches the regular videos. Output paths:
  *
  *   audioDir/trailer-voiceover/beat-{1..7}.wav     (per-beat, mounted by Trailer.tsx)

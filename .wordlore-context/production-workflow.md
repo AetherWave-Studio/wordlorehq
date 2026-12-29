@@ -58,8 +58,8 @@ Each new word needs an input JSON with this shape:
 ### Journey chunking rules
 
 - 3-4 chunks per journey
-- 12-17 words each (at 150 wpm narration, that's 5-7 seconds of spoken audio per chunk)
-- Total journey runs ~22-25 seconds, fitting Beat 5's target duration
+- 12-17 words each (at about 126 wpm narration, that's 6-8 seconds of spoken audio per chunk)
+- Total journey runs ~17-24 seconds for 3 chunks and ~23-32 seconds for 4; the scene stretches if it runs past Beat 5's 30-second bound
 - Each chunk should land one beat of the story — not just be a sentence break
 
 ## Render pipeline (run by Opus)
@@ -69,7 +69,7 @@ Each new word needs an input JSON with this shape:
    ```bash
    OPENAI_API_KEY=... npx tsx scripts/render-video.ts examples/{word}.json
    ```
-3. Orchestrator generates per-beat TTS narration (OpenAI TTS HD, voice `fable`), concatenates to `assets/audio/voiceover.mp3`
+3. Orchestrator generates per-beat TTS narration (model, voice and speed from `channel.config.json`: OpenAI Realtime, voice `ballad`), concatenates to `assets/audio/voiceover.mp3`
 4. Orchestrator probes disk for audio assets (voiceover, music bed, sound logo, page-turn, chime) and passes per-asset boolean flags to the Remotion composition
 5. Remotion renders to MP4 at 1080×1920
 6. ffmpeg loudnorm pass (`I=-14:TP=-1.5:LRA=11`) brings final audio to social-media standard

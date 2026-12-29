@@ -407,7 +407,8 @@ async function renderTrailer(): Promise<void> {
   console.log(`\n=== Rendering Wordlore Channel Trailer ===\n`);
 
   // 1. Narration
-  console.log('[1/4] Generating trailer narration via OpenAI TTS HD (voice: fable, speed 0.85)');
+  const nar = narrationSettings();
+  console.log(`[1/4] Generating trailer narration (model ${nar.model}, voice ${nar.voice}, speed ${nar.speed})`);
   await generateTrailerNarration(ASSETS_DIR);
 
   // 2. Audio asset probe — trailer reuses music-bed-dark.mp3 + sound-logo.wav
