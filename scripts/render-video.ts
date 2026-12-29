@@ -11,6 +11,9 @@
  *   npx tsx scripts/render-video.ts <word>                 (look up draft by word)
  *   npx tsx scripts/render-video.ts <path/to/episode.json> (legacy: pass full path)
  *   npx tsx scripts/render-video.ts --trailer              (channel trailer)
+ *   npx tsx scripts/render-video.ts <word> --narration=<dir>
+ *       (use WAVs already made by generate-narration.ts --out=<dir>; needs no
+ *       OPENAI_API_KEY. This is how .github/workflows/render-episodes.yml runs.)
  *
  * Word-lookup mode (cloud routine):
  *   The script reads src/lib/wordlore-content/state.json to find the
@@ -31,7 +34,7 @@
 import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
-import { generateNarration, generateTrailerNarration, narrationSettings } from './generate-narration';
+import { generateNarration, generateTrailerNarration, narrationSettings, useReadyNarration } from './generate-narration';
 import type { WordloreInput } from '../remotion/Composition';
 import type { TrailerInput } from '../remotion/Trailer';
 import { coverTimestampMsFrom, beatBounds } from '../remotion/tokens/timing';
@@ -253,7 +256,7 @@ export function assertMusicBed(variant: string, assetsDir: string): void {
   }
 }
 
-async function renderVideo(inputArg: string): Promise<void> {
+async function renderVideo(inputArg: string, readyNarrationDir?: string): Promise<void> {
   const inputPath = resolveInputPath(inputArg);
   const input: WordloreInput = JSON.parse(fs.readFileSync(inputPath, 'utf-8'));
   const wordSlug = input.word.toLowerCase().replace(/\s+/g, '-');
@@ -267,8 +270,10 @@ async function renderVideo(inputArg: string): Promise<void> {
 
   // 1. Narration
   const nar = narrationSettings();
-  console.log(`\n[1/4] Generating narration (model ${nar.model}, voice ${nar.voice}, speed ${nar.speed})`);
-  const { beatDurationsSec: rawDurations } = await generateNarration(inputPath, ASSETS_DIR);
+  console.log(`\n[1/4] ${readyNarrationDir ? `Using ready narration from ${readyNarrationDir}` : 'Generating narration'} (model ${nar.model}, voice ${nar.voice}, speed ${nar.speed})`);
+  const { beatDurationsSec: rawDurations } = readyNarrationDir
+    ? useReadyNarration(inputPath, readyNarrationDir, ASSETS_DIR)
+    : await generateNarration(inputPath, ASSETS_DIR);
   const beatDurationsSec = applyBeatBounds(rawDurations);
   const fmt = (a: number[]) => a.map((x) => x.toFixed(2)).join(', ');
   console.log(`  raw TTS:  [${fmt(rawDurations)}] = ${rawDurations.reduce((a, b) => a + b, 0).toFixed(1)}s`);
@@ -459,8 +464,9 @@ async function renderTrailer(): Promise<void> {
 if (require.main === module) {
   const args = process.argv.slice(2);
   const trailerMode = args.includes('--trailer');
+  const readyNarrationDir = args.find((a) => a.startsWith('--narration='))?.slice('--narration='.length);
 
-  if (!process.env.OPENAI_API_KEY) {
+  if (!process.env.OPENAI_API_KEY && !(readyNarrationDir && !trailerMode)) {
     console.error('Error: OPENAI_API_KEY environment variable not set.');
     process.exit(1);
   }
@@ -479,7 +485,7 @@ if (require.main === module) {
       console.error('  tsx scripts/render-video.ts --trailer         (channel trailer)');
       process.exit(1);
     }
-    renderVideo(inputArg).catch((err) => {
+    renderVideo(inputArg, readyNarrationDir).catch((err) => {
       console.error('Error during render:', err);
       process.exit(1);
     });

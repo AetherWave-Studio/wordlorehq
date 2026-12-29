@@ -31,9 +31,10 @@ import { isRealtimeModel, realtimeLineToWav } from './lib/realtime-tts';
 // for the cloud routine (no .env present; key comes from routine env vars).
 dotenv.config({ override: true });
 
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+// Built on first use: a render from ready narration imports this file on a
+// machine with no key, and the constructor throws without one.
+let client: OpenAI | undefined;
+const openai = () => (client ??= new OpenAI({ apiKey: process.env.OPENAI_API_KEY }));
 
 // ---- Per-beat script stitching (formulas from the Wordlore brand spec) ----
 
@@ -107,10 +108,10 @@ async function generateBeatAudio(text: string, outputPath: string): Promise<void
     await realtimeLineToWav(text, outputPath, n);
     return;
   }
-  const response = await client.audio.speech.create({
+  const response = await openai().audio.speech.create({
     model: n.model,
     voice: n.voice as Parameters<
-      typeof client.audio.speech.create
+      OpenAI['audio']['speech']['create']
     >[0]['voice'],
     input: text,
     response_format: 'wav',
@@ -207,6 +208,63 @@ export async function generateNarration(
   return { voiceoverPath, beatDurationsSec, beatWavPaths };
 }
 
+// ─── Ready narration (row 598) ───────────────────────────────────────────────
+
+/**
+ * Narration made on one machine and rendered on another. The voice needs the
+ * OpenAI key; the render does not, so GitHub's runner is handed finished WAVs
+ * and never sees a key. `narration.json` records the exact lines that were
+ * spoken, so a script edited after its recording stops the render instead of
+ * shipping captions that disagree with the voice.
+ */
+export const NARRATION_MANIFEST = 'narration.json';
+
+export function saveReadyNarration(inputPath: string, audioDir: string, outDir: string): void {
+  const input: WordloreInput = JSON.parse(fs.readFileSync(inputPath, 'utf-8'));
+  const { model, voice, speed } = narrationSettings();
+  const scripts = buildScripts(input);
+  fs.mkdirSync(outDir, { recursive: true });
+  for (const { beat } of scripts) {
+    fs.copyFileSync(path.join(audioDir, 'voiceover', `beat-${beat}.wav`), path.join(outDir, `beat-${beat}.wav`));
+  }
+  fs.writeFileSync(
+    path.join(outDir, NARRATION_MANIFEST),
+    `${JSON.stringify({ word: input.word, model, voice, speed, lines: scripts.map((s) => s.text) }, null, 2)}\n`,
+  );
+}
+
+/** Throws unless readyDir holds a recording of exactly this script, in the channel's voice. */
+export function assertReadyNarration(input: WordloreInput, readyDir: string): void {
+  const manifestPath = path.join(readyDir, NARRATION_MANIFEST);
+  if (!fs.existsSync(manifestPath)) throw new Error(`no ${NARRATION_MANIFEST} in ${readyDir}`);
+  const made = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+  const want = narrationSettings();
+  for (const key of ['model', 'voice', 'speed'] as const) {
+    if (made[key] !== want[key]) throw new Error(`ready narration was made with ${key} "${made[key]}", the channel uses "${want[key]}"`);
+  }
+  for (const { beat, text } of buildScripts(input)) {
+    if (made.lines?.[beat - 1] !== text) throw new Error(`ready narration for beat ${beat} does not match the script; make it again`);
+    const wav = path.join(readyDir, `beat-${beat}.wav`);
+    if (!fs.existsSync(wav) || fs.statSync(wav).size < 1000) throw new Error(`ready narration has no beat-${beat}.wav`);
+  }
+}
+
+/** Put ready narration where the composition reads it, and measure it. No OpenAI call. */
+export function useReadyNarration(inputPath: string, readyDir: string, audioDir: string): NarrationResult {
+  const input: WordloreInput = JSON.parse(fs.readFileSync(inputPath, 'utf-8'));
+  assertReadyNarration(input, readyDir);
+  const voiceoverDir = path.join(audioDir, 'voiceover');
+  fs.mkdirSync(voiceoverDir, { recursive: true });
+  const beatWavPaths = buildScripts(input).map(({ beat }) => {
+    const to = path.join(voiceoverDir, `beat-${beat}.wav`);
+    fs.copyFileSync(path.join(readyDir, `beat-${beat}.wav`), to);
+    return to;
+  });
+  const voiceoverPath = path.join(audioDir, 'voiceover.mp3');
+  concatenateWavsToMp3(beatWavPaths, voiceoverPath);
+  return { voiceoverPath, beatWavPaths, beatDurationsSec: beatWavPaths.map(measureWavDuration) };
+}
+
 // ─── Trailer narration ───────────────────────────────────────────────────────
 
 /**
@@ -267,8 +325,9 @@ export async function generateTrailerNarration(
 
 if (require.main === module) {
   const inputPath = process.argv[2];
+  const outDir = process.argv.find((a) => a.startsWith('--out='))?.slice('--out='.length);
   if (!inputPath) {
-    console.error('Usage: tsx scripts/generate-narration.ts <input.json>');
+    console.error('Usage: tsx scripts/generate-narration.ts <input.json> [--out=<dir>]');
     process.exit(1);
   }
   if (!process.env.OPENAI_API_KEY) {
@@ -287,6 +346,10 @@ if (require.main === module) {
         JSON.stringify(result.beatDurationsSec, null, 2)
       );
       console.log(`  beat durations -> ${durationsJson}`);
+      if (outDir) {
+        saveReadyNarration(inputPath, audioDir, outDir);
+        console.log(`  ready narration -> ${outDir}`);
+      }
     })
     .catch((err) => {
       console.error('Error during narration generation:', err);
