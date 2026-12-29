@@ -35,7 +35,7 @@ All loaded via `@remotion/google-fonts` in the render pipeline.
 2. **Word Reveal** (4-5s) — gold Playfair hero word + IPA pronunciation + part of speech + definition. Sound logo plays at this beat. Bottom ornament appears.
 3. **Modern Anchor** (6-8s) — relatable modern usage. Small gold "TODAY" label above the line.
 4. **Origin Setup** (12-16s) — parchment card filling most of the frame. Sage "OLD ENGLISH · BEFORE 1300" (or equivalent) label inside card. Large italic Cormorant origin word (e.g., "mære"). Gold diamond ornament with flanking line accents. Sans-serif origin meaning below.
-5. **Journey** (20-28s) — progressive reveal: 3-4 chunked sentences crossfade in/out as narration proceeds. Each chunk on screen ~5-7 seconds.
+5. **Journey** (17-32s) — progressive reveal: 3-4 chunked sentences crossfade in/out as narration proceeds. Each chunk on screen ~6-8 seconds.
 6. **Payoff** (12-16s) — small parchment "your" → gold setup word → italic parchment "is, literally," → oxblood revelation. This is the only beat that uses oxblood. Chime SFX plays on the oxblood reveal.
 7. **Outro** (8-10s) — WORDLORE wordmark larger and more prominent than other beats. Italic Cormorant tagline "Every word has a story." Gold diamond ornament. Small italic "tomorrow" label + gold next word (echoing Beat 2's gold treatment, creating a series loop).
 

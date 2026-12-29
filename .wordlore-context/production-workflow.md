@@ -58,8 +58,8 @@ Each new word needs an input JSON with this shape:
 ### Journey chunking rules
 
 - 3-4 chunks per journey
-- 12-17 words each (at 150 wpm narration, that's 5-7 seconds of spoken audio per chunk)
-- Total journey runs ~22-25 seconds, fitting Beat 5's target duration
+- 12-17 words each (at about 126 wpm narration, that's 6-8 seconds of spoken audio per chunk)
+- Total journey runs ~17-24 seconds for 3 chunks and ~23-32 seconds for 4; the scene stretches if it runs past Beat 5's 30-second bound
 - Each chunk should land one beat of the story — not just be a sentence break
 
 ## Render pipeline (run by Opus)
