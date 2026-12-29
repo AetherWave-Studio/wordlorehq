@@ -77,6 +77,11 @@ export type ChannelConfig = {
     voice: string;
     /** Playback rate handed to the API. Below 1.0 reads slower and calmer. */
     speed: number;
+    /**
+     * Row 427: delivery notes for a Realtime model (gpt-realtime-*), which takes
+     * instructions instead of a fixed voice style. Ignored by tts-1 models.
+     */
+    style?: string;
   };
   captions: {
     /**

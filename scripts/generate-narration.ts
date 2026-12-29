@@ -23,6 +23,7 @@ import path from 'path';
 import { execSync } from 'child_process';
 import type { WordloreInput } from '../remotion/Composition';
 import { channel } from '../src/lib/channel';
+import { isRealtimeModel, realtimeLineToWav } from './lib/realtime-tts';
 
 // Load .env, overriding the shell env. On Andrew's workstation the shell
 // OPENAI_API_KEY is stale/revoked; the valid key lives in a gitignored .env.
@@ -79,10 +80,36 @@ export const buildScripts = (input: WordloreInput): BeatScript[] => {
 
 // ---- OpenAI TTS call (model, voice and pace from channel.config.json) ----
 
+/**
+ * The narrator for this run: channel.config.json, unless WORDLORE_TTS_MODEL /
+ * WORDLORE_TTS_VOICE / WORDLORE_TTS_SPEED override it (row 427: voice samples
+ * are rendered with an override, so the brand config on master changes only
+ * when Andrew has chosen the new voice).
+ */
+export function narrationSettings(env: Record<string, string | undefined> = process.env) {
+  const n = channel.narration;
+  const speed = env.WORDLORE_TTS_SPEED ? Number(env.WORDLORE_TTS_SPEED) : n.speed;
+  // review: a mistyped speed must fail loudly, not quietly fall back to the config's pace
+  if (!Number.isFinite(speed) || speed < 0.25 || speed > 1.5) throw new Error(`narration speed ${env.WORDLORE_TTS_SPEED ?? n.speed} is not between 0.25 and 1.5`);
+  return {
+    model: env.WORDLORE_TTS_MODEL || n.model,
+    voice: env.WORDLORE_TTS_VOICE || n.voice,
+    speed,
+    style: env.WORDLORE_TTS_STYLE ?? n.style,
+  };
+}
+
 async function generateBeatAudio(text: string, outputPath: string): Promise<void> {
+  const n = narrationSettings();
+  // Row 427: OpenAI retires tts-1-hd on 2027-01-06. Its replacement speaks only
+  // over a Realtime session, so a gpt-realtime-* model takes the other path.
+  if (isRealtimeModel(n.model)) {
+    await realtimeLineToWav(text, outputPath, n);
+    return;
+  }
   const response = await client.audio.speech.create({
-    model: channel.narration.model,
-    voice: channel.narration.voice as Parameters<
+    model: n.model,
+    voice: n.voice as Parameters<
       typeof client.audio.speech.create
     >[0]['voice'],
     input: text,
@@ -90,7 +117,7 @@ async function generateBeatAudio(text: string, outputPath: string): Promise<void
     // Configured below 1.0 on purpose. 1.0 reads "rushed/urgent" on
     // contemplative beats; the channel's default lands closer to documentary
     // narrator cadence while staying natural.
-    speed: channel.narration.speed,
+    speed: n.speed,
   });
   const buffer = Buffer.from(await response.arrayBuffer());
   fs.writeFileSync(outputPath, buffer);
