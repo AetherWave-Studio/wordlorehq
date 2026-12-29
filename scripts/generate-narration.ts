@@ -89,10 +89,12 @@ export const buildScripts = (input: WordloreInput): BeatScript[] => {
 export function narrationSettings(env: Record<string, string | undefined> = process.env) {
   const n = channel.narration;
   const speed = env.WORDLORE_TTS_SPEED ? Number(env.WORDLORE_TTS_SPEED) : n.speed;
+  // review: a mistyped speed must fail loudly, not quietly fall back to the config's pace
+  if (!Number.isFinite(speed) || speed < 0.25 || speed > 1.5) throw new Error(`narration speed ${env.WORDLORE_TTS_SPEED ?? n.speed} is not between 0.25 and 1.5`);
   return {
     model: env.WORDLORE_TTS_MODEL || n.model,
     voice: env.WORDLORE_TTS_VOICE || n.voice,
-    speed: Number.isFinite(speed) && speed > 0 ? speed : n.speed,
+    speed,
     style: env.WORDLORE_TTS_STYLE ?? n.style,
   };
 }

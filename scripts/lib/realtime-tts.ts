@@ -17,8 +17,8 @@
 import WebSocket from 'ws';
 import { spawn } from 'child_process';
 
-export const REALTIME_FALLBACK_MODEL =
-  process.env.WORDLORE_TTS_FALLBACK_MODEL !== undefined ? process.env.WORDLORE_TTS_FALLBACK_MODEL : '';
+/** Read at call time (review: a value read at import missed the .env that generate-narration loads afterwards). */
+export const fallbackModel = () => process.env.WORDLORE_TTS_FALLBACK_MODEL || '';
 
 /** Voices the Realtime models speak (OpenAI realtime guide, checked 2026-12-19 by row 415). */
 export const REALTIME_VOICES = ['alloy', 'ash', 'ballad', 'coral', 'echo', 'sage', 'shimmer', 'verse', 'marin', 'cedar'] as const;
@@ -26,8 +26,6 @@ export type RealtimeVoice = (typeof REALTIME_VOICES)[number];
 export const isRealtimeModel = (model: string) => /^gpt-realtime/.test(model);
 
 export const CHUNK_MAX_CHARS = 600;
-export const MIN_SIMILARITY = 0.75;
-export const MIN_SIMILARITY_WITH_DIGITS = 0.6;
 const CONNECT_TIMEOUT_MS = 15_000;
 const RESPONSE_TIMEOUT_MS = 45_000;
 const CHUNK_DEADLINE_MS = 120_000;
@@ -65,33 +63,87 @@ export function chunkText(text: string, max: number = CHUNK_MAX_CHARS): string[]
   return out.filter(Boolean);
 }
 
-const NUMBER_WORDS = new Set((
-  'zero oh one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen ' +
-  'seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million ' +
-  'billion point and first second third fourth fifth percent ad bc bce ce century centuries'
-).split(' '));
+/* ---- The transcript check (review of row 427: an order-blind word overlap kept a line cut off at 60%, ignored
+ * every number, and kept a spoken preamble). It is now an in-order match over BOTH texts, with numbers compared as
+ * the words a narrator says. ---- */
+
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+  'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+function under100(n: number): string[] { return n < 20 ? [ONES[n]] : [TENS[Math.floor(n / 10)], ...(n % 10 ? [ONES[n % 10]] : [])]; }
+function under1000(n: number): string[] {
+  const h = Math.floor(n / 100), r = n % 100;
+  return [...(h ? [ONES[h], 'hundred'] : []), ...(r || !h ? under100(r) : [])];
+}
+/** Cardinal words for 0..999999 ("1751" -> one thousand seven hundred fifty one). "and" is dropped on both sides. */
+export function cardinalWords(n: number): string[] {
+  if (n >= 1000) { const t = Math.floor(n / 1000), r = n % 1000; return [...under1000(t), 'thousand', ...(r ? under1000(r) : [])]; }
+  return under1000(n);
+}
+/** How a narrator reads a year: 1751 -> seventeen fifty one; 1600 -> sixteen hundred; 1905 -> nineteen oh five. */
+export function yearWords(n: number): string[] {
+  if (n < 1000 || n > 2999) return cardinalWords(n);
+  const hi = Math.floor(n / 100), lo = n % 100;
+  if (n >= 2000 && n < 2010) return cardinalWords(n);
+  return [...under100(hi), ...(lo === 0 ? ['hundred'] : lo < 10 ? ['oh', ONES[lo]] : under100(lo))];
+}
 const fold = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
-function words(s: string, side: 'source' | 'spoken' | 'spoken-raw'): string[] {
-  const all = fold(s).replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean);
-  if (side === 'spoken-raw') return all;
-  return all.filter((w) => (side === 'source' ? !/^\p{N}+$/u.test(w) : !NUMBER_WORDS.has(w)));
+const ORD: Record<string, string> = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' };
+function ordinal(ws: string[]): string[] {
+  const last = ws[ws.length - 1];
+  const o = ORD[last] || (last.endsWith('y') ? last.slice(0, -1) + 'ieth' : last + 'th');
+  return [...ws.slice(0, -1), o];
 }
-function dice(a: string[], b: string[]): number {
-  if (!a.length && !b.length) return 1;
-  if (!a.length || !b.length) return 0;
-  const counts = new Map<string, number>();
-  for (const w of a) counts.set(w, (counts.get(w) || 0) + 1);
-  let common = 0;
-  for (const w of b) { const n = counts.get(w) || 0; if (n > 0) { common++; counts.set(w, n - 1); } }
-  return (2 * common) / (a.length + b.length);
+/** Words, lower-cased, accents and punctuation gone, "and" dropped. Digits become the words in the chosen reading. */
+function tokens(s: string, years: boolean): string[] {
+  const out: string[] = [];
+  for (const raw of fold(s).replace(/(\d),(\d{3})/g, '$1$2').split(/[^\p{L}\p{N}]+/u)) {
+    if (!raw || raw === 'and') continue;
+    const m = /^(\d+)(s|st|nd|rd|th)?$/.exec(raw);
+    if (!m) { out.push(raw); continue; }
+    const n = Number(m[1]);
+    let ws = years && m[1].length === 4 ? yearWords(n) : cardinalWords(n);
+    if (m[2] === 's') ws = [...ws.slice(0, -1), ws[ws.length - 1] + 's'];          // 1600s -> sixteen hundreds
+    else if (m[2]) ws = ordinal(ws);                                                // 15th -> fifteenth
+    out.push(...ws);
+  }
+  return out.flatMap((w) => (w === 'hundreds' ? ['hundreds'] : [w]));
 }
-/** How closely the spoken transcript matches the source, 0..1. Truncation and paraphrase both lower it. */
+function lcs(a: string[], b: string[]): number {
+  let prev = new Array(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = new Array(b.length + 1).fill(0);
+    for (let j = 1; j <= b.length; j++) cur[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
+    prev = cur;
+  }
+  return prev[b.length];
+}
+/**
+ * How faithfully the transcript reads the source, 0..1: the in-order match divided by the LONGER of the two, so a
+ * read cut short and a read with words added both score low. Numbers are compared as spoken (cardinal or year style,
+ * whichever reading the transcript used).
+ */
 export function wordSimilarity(source: string, spoken: string): number {
-  const src = words(source, 'source');
-  const hadDigits = src.length !== words(source, 'spoken-raw').length;
-  if (hadDigits) return dice(src.filter((w) => !NUMBER_WORDS.has(w)), words(spoken, 'spoken'));
-  return dice(src, words(spoken, 'spoken-raw'));
+  const said = tokens(spoken, false);
+  let best = 0;
+  for (const years of [true, false]) {
+    const src = tokens(source, years);
+    if (!src.length && !said.length) return 1;
+    if (!src.length || !said.length) continue;
+    best = Math.max(best, lcs(src, said) / Math.max(src.length, said.length));
+  }
+  return best;
 }
+/** The line must END as written: its last two words are among the transcript's last four. Catches a clipped tail. */
+export function endsAsWritten(source: string, spoken: string): boolean {
+  const said = tokens(spoken, false).slice(-4);
+  return [true, false].some((years) => {
+    const tail = tokens(source, years).slice(-2);
+    return tail.every((w) => said.includes(w));
+  });
+}
+/** The bar a read must clear. A single misheard or extra word on a short line still passes; a clipped clause does not. */
+export const MIN_SIMILARITY = 0.9;
 
 export type SpeakResult = { pcm: Buffer; transcript: string; model: string };
 export type SpeakFn = (text: string, voice: RealtimeVoice, speed: number, model: string, apiKey: string, instructions: string) => Promise<SpeakResult>;
@@ -111,7 +163,8 @@ export const speakChunkOnce: SpeakFn = (text, voice, speed, model, apiKey, instr
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      try { ws.close(); } catch { /* closed */ }
+      // terminate, not close: close() waits up to 30 s for the server's reply before the process can exit
+      try { ws.terminate(); } catch { /* closed */ }
       if (err) reject(err); else resolve(val!);
     };
     const timer = setTimeout(() => finish(Object.assign(new Error(`realtime TTS timed out after ${RESPONSE_TIMEOUT_MS} ms`), { handshake: !opened })), RESPONSE_TIMEOUT_MS);
@@ -141,17 +194,21 @@ export const speakChunkOnce: SpeakFn = (text, voice, speed, model, apiKey, instr
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const retriable = (s: number | undefined) => s === undefined || s === 429 || s >= 500;
 
-/** One chunk: connect retries, optional fallback model, transcript check (spoken again when misread). */
+/**
+ * One chunk: retries with backoff on a busy handshake AND on a failure after the socket opened (a timeout, a dropped
+ * socket, an error event, an incomplete response), an optional fallback model, and the transcript check: a read that
+ * is cut short, adds words or gets a number wrong is spoken again, and a line never read right is refused.
+ */
 export async function speakChunk(
   text: string, voice: RealtimeVoice, speed: number, model: string, apiKey: string, instructions: string,
   speak: SpeakFn = speakChunkOnce, backoffMs: number[] = [1000, 3000, 8000],
 ): Promise<SpeakResult> {
-  const models = [model, ...(REALTIME_FALLBACK_MODEL && REALTIME_FALLBACK_MODEL !== model ? [REALTIME_FALLBACK_MODEL] : [])];
-  const bar = /\p{N}/u.test(text) ? MIN_SIMILARITY_WITH_DIGITS : MIN_SIMILARITY;
+  const fb = fallbackModel();
+  const models = [model, ...(fb && fb !== model ? [fb] : [])];
   const deadline = Date.now() + CHUNK_DEADLINE_MS;
-  let best: SpeakResult | null = null;
   let bestScore = -1;
   let lastErr: any = null;
+  let lastWasMisread = false;
   for (let readAttempt = 0; readAttempt < 3; readAttempt++) {
     let got: SpeakResult | null = null;
     outer: for (const m of models) {
@@ -159,22 +216,24 @@ export async function speakChunk(
         if (Date.now() > deadline) break outer;
         try { got = await speak(text, voice, speed, m, apiKey, instructions); break outer; } catch (e: any) {
           lastErr = e;
-          if (e?.handshake && retriable(e.status)) { if (i < backoffMs.length) await sleep(backoffMs[i]); continue; }
-          if (e?.handshake) break outer;   // 401/403: nothing else will work
-          break;                           // failed mid-response: next model
+          if (e?.handshake && (e.status === 401 || e.status === 403)) break outer;   // the key: nothing else will work
+          if (e?.handshake && e.status !== undefined && !retriable(e.status)) break; // 400/404 (a bad model): next model
+          if (i < backoffMs.length) await sleep(backoffMs[i]);                        // busy, or failed mid-response
         }
       }
     }
-    if (!got) break;
+    if (!got) { lastWasMisread = false; break; }
     const score = wordSimilarity(text, got.transcript);
-    if (score > bestScore) { best = got; bestScore = score; }
-    if (score >= bar && got.pcm.length > 0) return got;
-    console.warn(`  [realtime-tts] chunk misread (similarity ${score.toFixed(2)}), speaking it again`);
+    const ends = endsAsWritten(text, got.transcript);
+    bestScore = Math.max(bestScore, score);
+    if (score >= MIN_SIMILARITY && ends && got.pcm.length > 0) return got;
+    lastWasMisread = true;
+    console.warn(`  [realtime-tts] chunk misread (similarity ${score.toFixed(2)}${ends ? '' : ', end missing'}), speaking it again`);
     if (Date.now() > deadline) break;
   }
   // A narrator line that is not read word for word is never kept: an episode with a wrong word is worse than none.
-  if (best) throw new Error(`realtime TTS could not read the line word for word (best similarity ${bestScore.toFixed(2)}): "${text.slice(0, 80)}"`);
-  throw new Error(`realtime TTS failed: ${lastErr?.message || lastErr}`);
+  if (lastWasMisread) throw new Error(`realtime TTS could not read the line word for word (best similarity ${bestScore.toFixed(2)}): "${text.slice(0, 80)}"`);
+  throw new Error(`realtime TTS failed${bestScore >= 0 ? ` (after a misread take scoring ${bestScore.toFixed(2)})` : ''}: ${lastErr?.message || lastErr}`);
 }
 
 /** PCM16 mono 24 kHz -> WAV file via ffmpeg (the narration step loudnorms and measures WAVs). */
