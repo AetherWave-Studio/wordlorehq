@@ -186,7 +186,7 @@ export async function buildWeekPayload(
     accountHandles,
     facebookPage: channel.blotato?.facebookPage ?? undefined,
     days: opts.days ?? channel.cadence.publishDaysShort,
-    postTime: opts.postTime ?? "09:00",
+    postTime: opts.postTime ?? channel.cadence.postTimeByWeek?.[week] ?? "09:00",
     timeZone: "America/Denver",
     dryRun: opts.dryRun,
   };

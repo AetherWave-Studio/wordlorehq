@@ -84,6 +84,8 @@
       "Friday"
     ],
     "publishTime": "9 AM MT",
+    "_postTimeTestComment": "Row 430 posting-time test: 2 PM MT on alternate weeks, read first-48-hour views against the 9 AM weeks. Remove the map after 01-31 and keep the winner.",
+    "postTimeByWeek": { "2027-01-11": "14:00", "2027-01-25": "14:00" },
     "publishDaysShort": [
       "Mon",
       "Tue",
