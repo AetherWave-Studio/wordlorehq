@@ -35,13 +35,18 @@ Every word has a story.
 
 ### TikTok
 
-```
-[Punchier 1-line hook] [optional restrained emoji]
+Row 430 (growth plan, 12-20): viewers leave at about 6 seconds, so the caption opens on the twist, not the scene line. Built by `tiktokCaption()` in src/lib/wordlore-content/index.ts:
 
-#etymology #wordhistory #fyp #learnontiktok #wordsoftiktok #[word] + 3-4 word-specific tags
+```
+[hook: the line that sounds wrong]
+The word origin of [word], and what it literally meant.
+
+Next up: [next word]. Follow for a new word origin every [publish days].
+
+#etymology #wordorigin #wordhistory #[word] #learnontiktok
 ```
 
-8-15 hashtags. Mix topic + trending + word-specific. The emoji rule is restrained — at most one understated icon per post, never decorative spam.
+Five hashtags, no #fyp. Test: tests/tiktok-caption-430.test.mts.
 
 ### Instagram Reels
 

@@ -231,7 +231,7 @@ export function platformCaption(
     case "facebook":
       return `${hookLine}\n\n${channel.captions.signature}\n\n${tags}`;
     case "tiktok":
-      return `${hookLine}\n\n${tags}`;
+      return tiktokCaption(episode, tags);
     case "instagram":
       return `${hookLine} ${episode.journey[0]}\n\n${tags}`;
     case "x": {
@@ -240,6 +240,27 @@ export function platformCaption(
       return `${episodeTitle(episode)}\n\n${hookLine}\n\n${link}`;
     }
   }
+}
+
+/**
+ * Row 430 (growth plan moves 3 and 4, approved by fable-coo 12-20): TikTok viewers leave at about 6 s and the
+ * scene line held the twist back. The caption now opens on the episode's hook (the line that sounds wrong),
+ * then the words people search ("word origin of ..."), then a follow line naming the next word.
+ * #fyp is dropped and the tags kept to five (channel.config.json).
+ */
+export function tiktokCaption(episode: Episode, tags: string): string {
+  const hook = (episode.hook || "").trim() || episode.modernAnchor;
+  const word = episode.word.toLowerCase();
+  const search = `The word origin of ${word}, and what it literally meant.`;
+  const next = episode.outro?.nextWord?.trim();
+  const every = `Follow for a new word origin every ${publishDaysText()}.`;
+  const follow = next ? `Next up: ${next.toLowerCase()}. ${every}` : every;
+  return `${hook}\n${search}\n\n${follow}\n\n${tags}`;
+}
+
+function publishDaysText(): string {
+  const d = channel.cadence.publishDays;
+  return d.length > 1 ? `${d.slice(0, -1).join(", ")} and ${d[d.length - 1]}` : d.join("");
 }
 
 export function pinnedComment(episode: Episode, bonusFact: string): string {
