@@ -94,6 +94,14 @@ and with which words. Only stop if you cannot produce 4 usable words.
 
 **3. Select 4 words** from `available`:
 
+- **The twist test comes first (row 430, growth plan move 2).** Pick a word only
+  if its origin fits in one sentence that sounds wrong at first ("an admiral was
+  an Arabic commander", "nice once meant foolish", "a dandelion is a lion's
+  tooth"). Those won: every episode over 750 TikTok views passes it. Words whose
+  story is "an older language, roughly the same meaning" lost (influenza,
+  avatar, hazard: about 125 views). Prefer words people use daily. If a word in
+  `available` fails, leave it there and pick another; the episode's `hook` is
+  that one sentence.
 - No two from the same language family (vary Latin / Greek / Old English /
   Norse / French / Italian / Arabic / Sanskrit / Nahuatl / others).
 - At least one Tier 1 word.

@@ -2,6 +2,8 @@
 
 Pre-vetted words ready to be written into episodes. Each one has been checked against the four selection criteria: strong recognition, surprising payoff, concrete imagery, one-line "X literally means Y" format.
 
+**Twist test (row 430, from the TikTok numbers 09-21 to 12-20):** the surprising payoff must fit in one sentence that sounds wrong at first. Every episode over 750 views passes it (admiral, nice, toxic, dandelion, squirrel); the weakest are "older language, same meaning" (influenza, avatar, hazard, about 125 views). A word that fails waits; it is not picked. Still unused and worth checking against a real source before scripting: awful, naughty, sabotage, nostril, pumpernickel, glamour, lady, travel, guy, jovial, bless, sincere.
+
 ## Tier 1 — Visceral / shocking payoffs
 
 These have the strongest "wait, what?" reactions and are good for high-leverage slots (launch week, new viewers, end-of-month wrap-ups).
