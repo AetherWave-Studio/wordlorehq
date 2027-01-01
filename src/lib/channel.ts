@@ -168,6 +168,12 @@ export type ChannelConfig = {
     /** Abbreviated day names, for tight UI. */
     publishDaysShort: string[];
     publishTime: string;
+    /**
+     * Row 430 (growth plan move 3): the posting-time test. A week key (its Monday, YYYY-MM-DD) mapped to the
+     * America/Denver send time for that whole week; weeks not listed post at 09:00. TikTok Studio puts the
+     * audience peak at 2 to 4 PM local, our posts went at 9 AM.
+     */
+    postTimeByWeek?: Record<string, string>;
   };
 };
 
