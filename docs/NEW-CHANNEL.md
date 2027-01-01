@@ -19,7 +19,8 @@ reskin without a code change.
 | Music beds, sound logo, chime | `remotion/assets/audio/` | Replace 4 files |
 | Site fonts | `src/app/layout.tsx` - three `next/font/google` calls | 3 lines, must match the config |
 | Episode content | `src/lib/wordlore-content/` | Produced weekly by the routine |
-| Favicon | `src/app/favicon.ico` | Replace |
+| Favicon and home-screen icons | `src/app/favicon.ico`, `src/app/apple-icon.png`, `public/icon-192.png`, `public/icon-512.png` | Replace |
+| Word of the day | `src/lib/word-of-the-day/words.json` (the list), `src/app/word/page.tsx` (its wording) | Rewrite for the subject, or delete both and the home page link |
 
 Everything else - the seven beats, the timing model, the TTS pipeline, the
 render script, the admin dashboard, the weekly routine - is the machine and
