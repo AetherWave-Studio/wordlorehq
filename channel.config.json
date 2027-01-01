@@ -57,14 +57,10 @@
       ],
       "tiktok": [
         "etymology",
+        "wordorigin",
         "wordhistory",
-        "fyp",
-        "learnontiktok",
-        "wordsoftiktok",
         "{word}",
-        "{originLanguage}",
-        "words",
-        "englishhistory"
+        "learnontiktok"
       ],
       "instagram": [
         "etymology",
