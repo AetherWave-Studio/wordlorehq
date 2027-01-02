@@ -153,6 +153,8 @@ export type ChannelConfig = {
      * leave this null only when the account has exactly one.
      */
     facebookPage?: string | null;
+    /** Every YouTube video is added to this playlist: the id after `list=` in its address. */
+    youtubePlaylistId?: string | null;
   };
   trailer: {
     /**

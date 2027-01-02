@@ -185,6 +185,8 @@ export async function buildWeekPayload(
     platforms,
     accountHandles,
     facebookPage: channel.blotato?.facebookPage ?? undefined,
+    /* YouTube files a video in a playlist only when the post asks for it. */
+    youtubePlaylistIds: channel.blotato?.youtubePlaylistId ? [channel.blotato.youtubePlaylistId] : undefined,
     days: opts.days ?? channel.cadence.publishDaysShort,
     postTime: opts.postTime ?? channel.cadence.postTimeByWeek?.[week] ?? "09:00",
     timeZone: "America/Denver",
