@@ -119,6 +119,8 @@
       "threads": "wordlorehq",
       "facebook": "Drew Froehlich"
     },
-    "facebookPage": "Wordlore"
+    "facebookPage": "Wordlore",
+    "_youtubePlaylistComment": "The id after list= in the playlist's address. Every episode is added to it. Leave it out for no playlist.",
+    "youtubePlaylistId": "PLPXooiNx9PR_HCBxL_iSB1MvJkK41xRpM"
   }
 }

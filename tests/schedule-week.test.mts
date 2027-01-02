@@ -16,6 +16,7 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { AddressInfo } from "node:net";
+import { channel } from "../src/lib/channel";
 import { previewProblems, type PreviewRow } from "../src/lib/publish-checks";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -42,6 +43,8 @@ let inserts = 0;                           // rows actually written
 let failOnce = new Set<string>();          // slots that fail on their first commit
 let postingAs: Record<string, { name: string }> = {};
 const posted: string[] = [];               // webhook lines
+let sentPlaylists: unknown;                // what the last request asked YouTube to file under
+let confirmsPlaylist = true;               // false = a platform that ignores the field
 
 /* One slot in the fake's schedule-week response: the real PreviewRow the
    publish checks consume, plus the `error` the platform returns on a failed
@@ -61,6 +64,7 @@ const server = http.createServer((req, res) => {
     }
     if (req.url === "/api/channel/schedule-week" && req.method === "POST") {
       const results: SlotResult[] = [];
+      sentPlaylists = body.youtubePlaylistIds;
       for (const ep of body.episodes ?? []) {
         for (const platform of body.platforms ?? []) {
           const key = `${body.week}|${ep.episode}|${platform}`;
@@ -71,7 +75,7 @@ const server = http.createServer((req, res) => {
           results.push({ episode: ep.episode, platform, status: "scheduled", cover: "thumbnail" });
         }
       }
-      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ postingAs, results, counts: { n: results.length } }));
+      res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ postingAs, youtubePlaylistIds: confirmsPlaylist ? body.youtubePlaylistIds : undefined, results, counts: { n: results.length } }));
       return;
     }
     res.writeHead(404).end();
@@ -106,6 +110,8 @@ try {
   check("1 default run exits 0", r.code === 0, r.out.slice(-400));
   check("1 books all 20", inserts === 20 && store.size === 20, `inserts ${inserts}`);
   check("1 posts the booked line", posted.length === 1 && posted[0] === `Wordlore week ${WEEK} booked 20/20.`, JSON.stringify(posted));
+
+  check("1 names the channel's YouTube playlist", JSON.stringify(sentPlaylists) === JSON.stringify([channel.blotato?.youtubePlaylistId]) && !!channel.blotato?.youtubePlaylistId, JSON.stringify(sentPlaylists));
 
   // 2. Re-run: nothing new, no duplicates, still reported.
   posted.length = 0;
@@ -158,6 +164,12 @@ try {
   reset();
   r = await run(["--commit"], ENV);
   check("8 legacy --commit books", r.code === 0 && inserts === 20);
+
+  // 10. A platform that ignores the playlist still books, and the report says so.
+  reset(); confirmsPlaylist = false;
+  r = await run([], ENV);
+  confirmsPlaylist = true;
+  check("10 books, and reports the missing playlist", r.code === 0 && inserts === 20 && /booked 20\/20\. YouTube playlist NOT set/.test(posted[0] ?? ""), JSON.stringify(posted));
 
   // 9. Pure checks: slot count + episodes.
   const ctx = { week: WEEK, currentWeek: WEEK, allowOtherWeek: false, expectedAccounts: ACCOUNTS, words: ["a", "b", "c", "d"], platforms: Object.keys(ACCOUNTS), episodesPerWeek: 4, catchUp: false };

@@ -212,6 +212,13 @@ async function main() {
     await report(`Wordlore week ${week} already booked ${pre.already}/${pre.total} - nothing to do.`);
     return;
   }
+  /* A video left out of its playlist still publishes, so nothing else would show it. */
+  const playlist = channel.blotato?.youtubePlaylistId;
+  const playlistNote =
+    playlist && !(preview.youtubePlaylistIds ?? []).includes(playlist)
+      ? " YouTube playlist NOT set: the platform did not confirm it, so add these videos by hand."
+      : "";
+
   if (atArg === "now") console.log("\n`now` is resolved at send time, not at the preview above.");
 
   const done = await post(false);
@@ -222,11 +229,11 @@ async function main() {
     await report(
       `Wordlore week ${week} booked ${after.booked}/${after.total}; ${after.failed.length} FAILED (` +
         after.failed.map((f) => `${f.episode}/${f.platform}`).join(", ") +
-        `). Re-run to retry: booking is idempotent.`,
+        `). Re-run to retry: booking is idempotent.${playlistNote}`,
     );
     process.exit(1);
   }
-  await report(`Wordlore week ${week} booked ${after.booked}/${after.total}.`);
+  await report(`Wordlore week ${week} booked ${after.booked}/${after.total}.${playlistNote}`);
 }
 
 main().catch(async (e) => {
