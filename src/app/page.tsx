@@ -126,6 +126,13 @@ export default function Home() {
         Watch on YouTube
       </Link>
 
+      <Link
+        href="/word"
+        className="mt-4 inline-flex items-center min-h-11 rounded-full px-5 text-accent font-[family-name:var(--font-sans)] text-sm underline-offset-4 hover:underline focus:outline-none focus:ring-2 focus:ring-accent"
+      >
+        Word of the day
+      </Link>
+
       {/* Cadence */}
       <p
         className="mt-12 font-[family-name:var(--font-sans)] text-secondary text-center uppercase"
